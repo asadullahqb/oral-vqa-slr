@@ -1,0 +1,70 @@
+cff-version: 1.2.0
+message: "If you use materials from this repository, please cite the article below."
+type: software
+title: "oral-vqa-slr: Supplementary repository for 'Lightweight Visual Question Answering for Oral Lesion Classification: A Systematic Review of Edge-Cloud Architectures'"
+abstract: >
+  This repository contains all supplementary materials (manuscript source, figures,
+  PRISMA checklist, data extraction files, QUADAS-2 assessment, search strings,
+  and reproduction scripts) for the systematic review submitted to Computer Methods
+  and Programs in Biomedicine (CMPB), Elsevier, 2026.
+authors:
+  - family-names: Bhatti
+    given-names: Asadullah Qamar
+    affiliation: "University of Malaya, Kuala Lumpur, Malaysia"
+    orcid: "https://orcid.org/0009-0009-4294-2040"
+  - family-names: Md Sabri
+    given-names: Aznul Qalid
+    affiliation: "University of Malaya, Kuala Lumpur, Malaysia"
+    orcid: "https://orcid.org/0000-0002-4758-5400"
+  - family-names: Japar
+    given-names: Nurul
+    affiliation: "University of Malaya, Kuala Lumpur, Malaysia"
+    orcid: "https://orcid.org/0000-0002-3054-1874"
+  - family-names: Zainul Abidin
+    given-names: Nur Fauziani
+    affiliation: "University of Malaya, Kuala Lumpur, Malaysia"
+    orcid: "https://orcid.org/0000-0002-7272-5305"
+  - family-names: Mohamad Zaini
+    given-names: Zuraiza
+    affiliation: "University of Malaya, Kuala Lumpur, Malaysia"
+    orcid: "https://orcid.org/0000-0002-9160-9625"
+contact:
+  - family-names: Md Sabri
+    given-names: Aznul Qalid
+    affiliation: "University of Malaya, Kuala Lumpur, Malaysia"
+    email: aznulqalid@um.edu.my
+    orcid: "https://orcid.org/0000-0002-4758-5400"
+repository-code: "https://github.com/asadullahqb/oral-vqa-slr"
+url: "https://github.com/asadullahqb/oral-vqa-slr"
+license: CC-BY-4.0
+version: "1.0.0"
+date-released: "2026-07-20"
+keywords:
+  - oral cancer
+  - visual question answering
+  - vision-language models
+  - edge computing
+  - parameter-efficient fine-tuning
+  - explainable AI
+  - systematic review
+  - PRISMA 2020
+  - QUADAS-2
+preferred-citation:
+  type: article
+  title: "Lightweight Visual Question Answering for Oral Lesion Classification: A Systematic Review of Edge-Cloud Architectures"
+  authors:
+    - family-names: Bhatti
+      given-names: Asadullah Qamar
+    - family-names: Md Sabri
+      given-names: Aznul Qalid
+    - family-names: Japar
+      given-names: Nurul
+    - family-names: Zainul Abidin
+      given-names: Nur Fauziani
+    - family-names: Mohamad Zaini
+      given-names: Zuraiza
+  journal: "Computer Methods and Programs in Biomedicine"
+  publisher: "Elsevier"
+  year: 2026
+  doi: "pending"
+  notes: "Update DOI after formal acceptance."

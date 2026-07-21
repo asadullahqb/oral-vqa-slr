@@ -1,0 +1,5 @@
+• First systematic review of VLMs/VQA models for oral lesion classification (2021–2026)
+• 73% of reviewed architectures employ PEFT; only 27% validate on real edge hardware
+• Architecture–Deployment Paradox: a structural reproducibility gap across 30 studies
+• Zero studies evaluate explanation faithfulness or XAI robustness for clinical safety
+• QUADAS-2 bias assessed across 4 domains; staged clinical evaluation roadmap proposed

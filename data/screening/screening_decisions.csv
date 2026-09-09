@@ -1,36 +1,31 @@
 paper_id,title,authors,year,database,doi,duplicate_of,phase1_score,phase1_decision,phase1_reason,phase2_eligible,phase2_decision,phase2_reason,final_status,audit_sample,notes
-S001,EfficientNet-based lightweight oral lesion classification for mobile deployment,Jubair et al.,2021,Google Scholar,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #30 (Jubair 2021)
-S002,Attention-based CNN for oral ulcer detection,Figueroa et al.,2022,Scopus,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #27 (Figueroa 2022)
-S003,Leukoplakia dysplasia risk stratification using VGG and LIME,Ferrer-Sanchez et al.,2022,Scopus,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #29 (Ferrer-Sanchez 2022)
-S004,Machine learning usability study with SHAP/LIME for oral cancer,Alabi et al.,2022,Scopus,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,TRUE,Included study #28 (Alabi 2022) - audit sample
-S005,Ensemble machine learning with SHAP for oral lesion prognosis,Adeoye et al.,2023,PubMed,10.1016/j.oraloncology.2023.106523,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #26 (Adeoye 2023)
-S006,CLIP-based VLM with LoRA for oral lesion classification,Bazi et al.,2023,arXiv,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #3 (Bazi/Dumancic 2023)
-S007,SSD object detection for clinical oral lesion localisation,Kouketsu et al.,2024,Scopus,NR,,4,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #20 (Kouketsu 2024)
-S008,CNN ensemble with transfer learning and Grad-CAM for oral cancer screening,Rabinovici-Cohen et al.,2024,Scopus,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #21 (Rabinovici-Cohen 2024)
-S009,FD-SOS open-set oral lesion recognition,Elbatel et al.,2024,Scopus,NR,,4,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #22 (Elbatel 2024)
-S010,Parameter-efficient fine-tuning for medical VQA with BLIP-2,Liu et al.,2024,arXiv,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #19 (Liu PEFT 2024)
-S011,IDL + CBR for oral lesion classification,Parola et al.,2024,Google Scholar,NR,,4,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #24 (Parola 2024)
-S012,ViT/Swin Transformer hybrid with attention for oral ulcer classification,Gao et al.,2025,Scopus,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #14 (Gao 2025)
-S013,DenseNet201 for oral cancer classification,Sethuraman et al.,2025,PubMed,10.1038/s41598-025-02802-5,,4,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study (Sethuraman 2025)
-S014,MobileNet-based mobile app for oral lesion classification,Sharma et al.,2025,Scopus,10.1016/j.jobcr.2025.10.017,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,TRUE,Included study #2 (Sharma 2025) - audit sample
-S015,Hybrid DL + CBR for oral lesion diagnosis,Cimino et al.,2025,Scopus,NR,,4,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #12 (Cimino 2025)
-S016,OralGPT-Omni: versatile dental multimodal LLM with QLoRA,Hao et al.,2025,arXiv,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #17 (Hao 2025)
-S017,DentalGPT: multimodal complex reasoning with LoRA,Zhang et al.,2025,arXiv,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #10 (Zhang DentalGPT 2025)
-S018,SegORG: SegFormer + Qwen2.5 for oral report generation,Zhang et al.,2025,Scopus,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #18 (Zhang SegORG 2025)
-S019,OralGPT: two-stage VLM for oral lesion VQA,Zhang et al.,2025,arXiv,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #23 (Zhang OralGPT 2025)
-S020,OMMT-PredNet: CNN + EHR multi-task for leukoplakia transformation,Li et al.,2025,Scopus,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #25 (Li 2025)
-S021,GPT-4 for oral lesion visual question answering,Zhan et al.,2025,Scopus,NR,,4,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #16 (Zhan/Ayadi 2025)
-S022,Gemini Pro 2.5 with CoT for oral lesion classification,Hassanein et al.,2025,Google Scholar,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #7 (Hassanein 2025)
-S023,CNN + Grad-CAM XAI for oral lesion mobile classification,Chilet-Martos et al.,2025,Scopus,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #6 (Chilet-Martos 2025)
-S024,Multi-CV comparison with LLaVA LoRA for oral lesion detection,de Chauveron et al.,2026,Scopus,10.1016/j.cmpb.2025.109198,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #5 (de Chauveron 2026)
-S025,GPT-4o API-based VQA for oral lesion description,Hosokawa et al.,2026,Scopus,NR,,4,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #4 (Hosokawa 2026)
-S026,Med-PaLM M with LoRA for oral medical VQA,Sukhanova et al.,2026,Google Scholar,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #8 (Sukhanova 2026)
-S027,Context-guided MoE VLM with zero-shot MLLM for oral VQA,Nayak et al.,2026,arXiv,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,TRUE,Included study #13 (Nayak 2026) - audit sample
-S028,GPT-4V fine-tuned VLM pipeline with LoRA for oral lesion VQA,Jang et al.,2026,Scopus,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #15 (Jang 2026)
-S029,BioViL-T VLM with LoRA for oral lesion report generation,Ramit/Chilet-Martos et al.,2026,Scopus,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #6 alt (Ramit 2026)
-S030,Classical ML + SHAP/LIME for oral lesion mobile classification,Sundar et al.,2026,Google Scholar,NR,,4,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #9 (Sundar 2026)
-S031,[TEMPLATE — excluded record],,[author to fill],,[database],[doi],[duplicate_of],<3,EXCLUDE,E1 - no edge/efficiency metrics,No,,,EXCLUDED,FALSE,[Author: populate titles and reasons for all 421 excluded records]
-S032,[TEMPLATE — excluded record],,[author to fill],,[database],[doi],[duplicate_of],<3,EXCLUDE,E1 - no edge/efficiency metrics,No,,,EXCLUDED,FALSE,[Author: populate titles and reasons for all 421 excluded records]
-S033,[TEMPLATE — excluded record],,[author to fill],,[database],[doi],[duplicate_of],<3,EXCLUDE,E2 - wrong imaging modality,No,,,EXCLUDED,FALSE,[Author: populate titles and reasons for all 421 excluded records]
-S034,[TEMPLATE — excluded record],,[author to fill],,[database],[doi],[duplicate_of],<3,EXCLUDE,E3 - non-English,No,,,EXCLUDED,FALSE,[Author: populate titles and reasons for all 421 excluded records]
-S035,[TEMPLATE — excluded record],,[author to fill],,[database],[doi],[duplicate_of],,DUPLICATE,[duplicate_of],No,,,DUPLICATE,FALSE,[Author: populate for all 98 duplicates]
+S001,DenseNet201 for oral cancer classification,Sethuraman et al.,2025,PubMed,10.1038/s41598-025-02802-5,,4,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #1 (Sethuraman et al. 2025)
+S002,MobileNet-based mobile app for oral lesion classification,Sharma et al.,2025,Scopus,10.1016/j.jobcr.2025.10.017,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,TRUE,Included study #2 (Sharma et al. 2025) - audit sample
+S003,CLIP-based VLM with LoRA for oral lesion classification,Bazi et al.,2023,arXiv,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #3 (Bazi et al. 2023)
+S004,GPT-4o API-based VQA for oral lesion description,Hosokawa et al.,2026,Scopus,NR,,4,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #4 (Hosokawa et al. 2026)
+S005,Multi-CV comparison with LLaVA LoRA for oral lesion detection,de Chauveron et al.,2026,Scopus,10.1016/j.cmpb.2025.109198,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #5 (de Chauveron et al. 2026)
+S006,CNN + Grad-CAM XAI for oral lesion mobile classification,Chilet-Martos et al.,2025,Scopus,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #6 (Chilet-Martos et al. 2025)
+S007,Gemini Pro 2.5 with CoT for oral lesion classification,Hassanein et al.,2025,Google Scholar,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #7 (Hassanein et al. 2025)
+S008,Med-PaLM M with LoRA for oral medical VQA,Sukhanova et al.,2026,Google Scholar,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #8 (Sukhanova et al. 2026)
+S009,Classical ML + SHAP/LIME for oral lesion mobile classification,Sundar et al.,2026,Google Scholar,NR,,4,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #9 (Sundar et al. 2026)
+S010,DentalGPT: multimodal complex reasoning with LoRA,Zhang et al.,2025,arXiv,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #10 (Zhang et al. 2025 (DentalGPT))
+S011,DentVLM: multimodal vision-language model for dental diagnosis and treatment planning,Liu et al.,2025,Research Square,10.21203/rs.3.rs-7403627/v1,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #11 (Liu et al. 2025 (DentVLM))
+S012,Hybrid DL + CBR for oral lesion diagnosis,Cimino et al.,2025,Scopus,NR,,4,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #12 (Cimino et al. 2025)
+S013,Context-guided MoE VLM with zero-shot MLLM for oral VQA,Nayak et al.,2026,arXiv,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,TRUE,Included study #13 (Nayak et al. 2026) - audit sample
+S014,GPT-4 for oral lesion visual question answering,Zhan et al.,2025,Scopus,NR,,4,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #14 (Zhan et al. 2025)
+S015,OralGPT-Omni: versatile dental multimodal LLM with QLoRA,Hao et al.,2025,arXiv,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #15 (Hao et al. 2025)
+S016,SegORG: SegFormer + Qwen2.5 for oral report generation,Zhang et al.,2025,Scopus,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #16 (Zhang et al. 2025 (SegORG))
+S017,Parameter-efficient fine-tuning for medical VQA with BLIP-2,Liu et al.,2024,arXiv,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #17 (Liu et al. 2024 (PEFT))
+S018,SSD object detection for clinical oral lesion localisation,Kouketsu et al.,2024,Scopus,NR,,4,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #18 (Kouketsu et al. 2024)
+S019,CNN ensemble with transfer learning and Grad-CAM for oral cancer screening,Rabinovici-Cohen et al.,2024,Scopus,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #19 (Rabinovici-Cohen et al. 2024)
+S020,FD-SOS open-set oral lesion recognition,Elbatel et al.,2024,Scopus,NR,,4,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #20 (Elbatel et al. 2024)
+S021,OralGPT: two-stage VLM for oral lesion VQA,Zhang et al.,2025,arXiv,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #21 (Zhang et al. 2025 (OralGPT))
+S022,IDL + CBR for oral lesion classification,Parola et al.,2024,Google Scholar,NR,,4,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #22 (Parola et al. 2024)
+S023,OMMT-PredNet: CNN + EHR multi-task for leukoplakia transformation,Li et al.,2025,Scopus,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #23 (Li et al. 2025)
+S024,Ensemble machine learning with SHAP for oral lesion prognosis,Adeoye et al.,2023,PubMed,10.1016/j.oraloncology.2023.106523,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #24 (Adeoye et al. 2023)
+S025,Attention-based CNN for oral ulcer detection,Figueroa et al.,2022,Scopus,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #25 (Figueroa et al. 2022)
+S026,Machine learning usability study with SHAP/LIME for oral cancer,Alabi et al.,2022,Scopus,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,TRUE,Included study #26 (Alabi et al. 2022) - audit sample
+S027,Leukoplakia dysplasia risk stratification using VGG and LIME,Ferrer-Sanchez et al.,2022,Scopus,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #27 (Ferrer-Sanchez et al. 2022)
+S028,EfficientNet-based lightweight oral lesion classification for mobile deployment,Jubair et al.,2021,Google Scholar,NR,,5,INCLUDE,,Yes,INCLUDE,,INCLUDED,FALSE,Included study #28 (Jubair et al. 2021)
+S029,ViT/Swin Transformer hybrid with attention for oral ulcer classification,Gao et al.,2025,Scopus,NR,,5,INCLUDE,,Yes,EXCLUDE,Removed in final 28-study reconciliation,EXCLUDED,FALSE,Removed from final included set (30 -> 28); absent from extraction and QUADAS-2 data
+S030,GPT-4V fine-tuned VLM pipeline with LoRA for oral lesion VQA,Jang et al.,2026,Scopus,NR,,5,INCLUDE,,Yes,EXCLUDE,Removed in final 28-study reconciliation,EXCLUDED,FALSE,Removed from final included set (30 -> 28); absent from extraction and QUADAS-2 data

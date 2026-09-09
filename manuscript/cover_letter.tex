@@ -4,12 +4,12 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{hyperref}
-\usepackage{url}
+\usepackage{xurl}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
 
 \begin{document}
 
-\noindent\textbf{20 July 2026}
+\noindent\textbf{10 October 2026}
 
 \bigskip
 \noindent The Editor-in-Chief\\
@@ -19,14 +19,38 @@ Elsevier
 \bigskip
 Dear Editor-in-Chief,
 
-We are pleased to submit our manuscript entitled:
+We are pleased to submit our revised manuscript entitled:
 
 \begin{center}
 \textbf{``Lightweight Visual Question Answering for Oral Lesion Classification:\\
 A Systematic Review of Edge-Cloud Architectures''}
 \end{center}
 
-for consideration as a \textbf{Systematic Review} in \textit{Computer Methods and Programs in Biomedicine} (CMPB).
+for consideration as a \textbf{Review Article} in \textit{Computer Methods and Programs in Biomedicine} (CMPB).
+
+This revised version addresses all formatting requirements specified in your editorial communication of 2 September 2026:
+
+\begin{enumerate}
+\item The abstract has been restructured into four labeled sections (Background and Objective, Methods, Results, Conclusions) with a word count under 250 words, and is now included within the main manuscript file.
+\item All abbreviations and reference citations have been removed from the abstract.
+\item The manuscript sections have been reordered to: Introduction $\rightarrow$ Methods $\rightarrow$ Results $\rightarrow$ Discussion $\rightarrow$ Conclusion $\rightarrow$ Declarations $\rightarrow$ Appendices.
+\item The Discussion section has been completely separated from Results and updated with recent literature from 2024--2026.
+\item The ``Preliminaries of Deep Learning'' section has been moved into Methods as subsection 2.8.
+\end{enumerate}
+
+Additionally, we have corrected several academic errors identified during our internal review:
+\begin{itemize}
+\item Corrected the erroneous claim that ``no study originates from Southeast Asia'' to accurately reflect that one study (Jubair et al.\ [8], Malaysia) originates from the region.
+\item Removed the mathematically unsound efficiency metric from Section 5.4.
+\item Added explicit limitation statements regarding single-reviewer screening and automated Phase 1 exclusion.
+\item Completed all previously truncated sentences and corrected broken LaTeX mathematical notation.
+\item Removed uncited references and completed incomplete bibliographic entries.
+\end{itemize}
+
+\bigskip
+\noindent\textbf{Methodological Transparency}
+
+We wish to be explicit about three scope boundaries. First, this synthesis was reported following PRISMA 2020 guidelines, but the protocol was not registered with PROSPERO prior to screening, and full-text screening was conducted by a single reviewer with a 10\% supervisory audit. We therefore characterise this work as a structured synthesis with systematic-search elements rather than a gold-standard systematic review. Second, our search strategy was intentionally focused on studies mentioning deployment, efficiency, or compression terms; it is not exhaustive of all VLM research in oral pathology. Third, seven included studies (25\%) are non-peer-reviewed preprints; sensitivity analyses show directional consistency across strata, but subgroup sizes are small.
 
 \bigskip
 \noindent\textbf{Summary of Contribution}
@@ -36,9 +60,9 @@ Oral cancer is diagnosed at advanced stages in the majority of patients in low- 
 This manuscript makes the following contributions:
 
 \begin{enumerate}
-\item \textbf{First PRISMA 2020-compliant systematic review} jointly addressing VLMs, edge deployment constraints, and explainability for oral lesion AI (30 included studies, January 2021--May 2026, four databases).
-\item \textbf{Architecture-Deployment Paradox documented}: 47\% of studies use PEFT but only 27\% validate on real edge devices.
-\item \textbf{Full QUADAS-2 quality assessment} across all four domains, revealing 40\% of studies at low risk of bias.
+\item \textbf{First PRISMA 2020-compliant systematic review} jointly addressing VLMs, edge deployment constraints, and explainability for oral lesion AI (28 included studies, January 2021--May 2026, four databases).
+\item \textbf{Architecture-Deployment Paradox documented}: 46\% of studies use PEFT but only 29\% validate on real edge devices.
+\item \textbf{Full QUADAS-2 quality assessment} across all four domains, revealing variable low-risk profiles (Patient Selection: 39\%; Index Test: 39\%; Reference Standard: 71\%; Flow and Timing: 46\%).
 \item \textbf{Distinction between conversational explainability and explanation faithfulness}: no included study evaluates VLM explanation faithfulness.
 \item \textbf{Research agenda} for hardware-aware compression, federated learning, and prospective clinical validation in Southeast Asian primary care settings.
 \end{enumerate}
@@ -56,13 +80,14 @@ CMPB's stated scope includes computational methods for clinical diagnosis, machi
 \item All authors have read and approved the manuscript and agree to its submission to CMPB.
 \item There are no competing interests to declare.
 \item This systematic review does not involve primary patient data; all sources are published studies in the public domain.
+\item Transparency declaration (PRISMA Item 26): This systematic review was not pre-registered prior to commencement; a priori safeguards documented in Section~2.1 of the manuscript mitigate associated methodological risk.
 \item Data and code are publicly available at: \url{https://github.com/asadullahqb/oral-vqa-slr}
-\item Generative AI tools were used for literature search assistance and text editing; all scientific content and analytical interpretations were performed by the human authors.
+\item Declaration of generative AI and AI-assisted technologies: During the preparation of this work the authors used AI-assisted writing and revision tools to improve the clarity and structure of the manuscript text. After using these tools, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
 \item This research was supported by the Universiti Malaya Centre of Research Grant (UMCORG), Project No: CORG001-2025.
 \end{itemize}
 
 \bigskip
-\noindent\textbf{Suggested Reviewers} \textit{(optional -- fill in before submitting)}
+\noindent\textbf{Suggested Reviewers}
 
 \medskip
 \begin{tabular}{>{\bfseries}p{4.5cm} p{5.5cm} p{4cm}}

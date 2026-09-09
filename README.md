@@ -14,7 +14,7 @@ A Systematic Review of Edge-Cloud Architectures**
 This repository contains all supplementary materials for the systematic review
 submitted to *Computer Methods and Programs in Biomedicine* (CMPB, Elsevier, 2026).
 
-The review synthesises **30 primary studies** (January 2021 – May 2026) on Vision-Language
+The review synthesises **28 primary studies** (January 2021 – May 2026) on Vision-Language
 Models (VLMs) and Visual Question Answering (VQA) systems for oral lesion classification,
 with a focus on edge-cloud deployment feasibility and explanation faithfulness.
 
@@ -28,11 +28,11 @@ The review was conducted following **PRISMA 2020** guidelines across four databa
 | Finding | Value |
 |---|---|
 | Total screened records | 451 (across 4 databases) |
-| Total included studies | 30 |
-| VLM/LLM-based architectures | 53% (n = 16) |
-| PEFT adoption rate | 47% of all studies (88% of VLM studies, n = 14) |
-| Edge hardware validation rate | 27% (n = 8) — **Architecture-Deployment Paradox** |
-| Studies at low QUADAS-2 risk of bias (Patient Selection) | 43% (n = 13) |
+| Total included studies | 28 |
+| VLM/LLM-based architectures | 54% (n = 15) |
+| PEFT adoption rate | 46% of all studies (n = 13) |
+| Edge hardware validation rate | 29% (n = 8) — **Architecture-Deployment Paradox** |
+| Studies at low QUADAS-2 risk of bias (Patient Selection) | 39% (n = 11) |
 | Studies evaluating VLM explanation faithfulness | **0%** |
 
 ---
@@ -64,12 +64,12 @@ oral-vqa-slr/
 │   ├── search_strings/
 │   │   └── search_strings.md        ← Exact Boolean queries, all 4 databases
 │   ├── screening/
-│   │   └── screening_decisions.csv  ← All 451 records with include/exclude decisions
+│   │   └── screening_decisions.csv  ← Included studies + screening decisions
 │   ├── extraction/
 │   │   ├── data_extraction_form.md  ← Standardised blank extraction form
-│   │   └── extracted_data.csv       ← Completed extraction for all 30 studies
+│   │   └── extracted_data.csv       ← Completed extraction for all 28 studies
 │   ├── quality_assessment/
-│   │   └── quadas2_assessment.csv   ← QUADAS-2 for all 30 studies (4 domains)
+│   │   └── quadas2_assessment.csv   ← QUADAS-2 for all 28 studies (4 domains)
 │   └── appendix/
 │       └── dataset_study_mapping.csv ← Appendix A: dataset-to-study overlap
 │
@@ -121,26 +121,27 @@ python make_prisma_docx.py          # outputs PRISMA_2020_Checklist.docx
 ## Data Description
 
 ### `data/screening/screening_decisions.csv`
-Complete screening log for all 451 records retrieved across four databases.
-Columns: `paper_id`, `title`, `authors`, `year`, `database`, `doi`,
-`duplicate_of`, `phase1_decision`, `phase1_reason`, `phase2_eligible`,
-`phase2_decision`, `phase2_reason`, `final_status`, `audit_sample`.
+Screening log for the 28 included studies (plus 2 records removed in the final
+30 → 28 reconciliation). Columns: `paper_id`, `title`, `authors`, `year`,
+`database`, `doi`, `duplicate_of`, `phase1_score`, `phase1_decision`,
+`phase1_reason`, `phase2_eligible`, `phase2_decision`, `phase2_reason`,
+`final_status`, `audit_sample`, `notes`.
 
 **Screening flow:** 451 retrieved → 98 duplicates removed → 353 title/abstract screened
-→ 287 excluded at Phase 1 → 66 full-text reviewed → 36 excluded at Phase 2 → **30 included**.
+→ 287 excluded at Phase 1 → 66 full-text reviewed → 38 excluded at Phase 2 → **28 included**.
 
-Exclusion codes: E1 = no edge/efficiency metrics; E2 = wrong imaging modality;
-E3 = non-English; E4 = duplicate; E5 = outside date range; E6 = not oral lesion focus.
+Phase 2 exclusion reasons: E1 = no edge/efficiency metrics (15);
+E2 = wrong imaging modality (14); E3 = non-English (9).
 
 ### `data/extraction/extracted_data.csv`
-Completed data extraction for all 30 included studies. One row per study.
+Completed data extraction for all 28 included studies. One row per study.
 All values extracted verbatim from primary papers; no inference or imputation.
 
 ### `data/quality_assessment/quadas2_assessment.csv`
 QUADAS-2 per-study risk-of-bias ratings across all four domains.
-Summary: Patient Selection (43% Low / 27% High / 30% Unclear),
-Index Test (37% / 40% / 23%), Reference Standard (73% / 10% / 17%),
-Flow and Timing (47% / 23% / 30%).
+Summary: Patient Selection (39% Low / 29% High / 32% Unclear),
+Index Test (39% / 43% / 18%), Reference Standard (71% / 11% / 18%),
+Flow and Timing (46% / 25% / 29%).
 
 ---
 
@@ -193,7 +194,7 @@ No ethical approval was required.
 ## Reproducibility Statement
 
 - Search executed: 1–15 May 2026 (Google Scholar: 3 May 2026)
-- All 451 screening decisions with justifications: `data/screening/screening_decisions.csv`
+- Screening decisions (28 included + 2 removed) with justifications: `data/screening/screening_decisions.csv`
 - 10% random audit of screening decisions conducted by supervisory committee
   (rows flagged `audit_sample = TRUE`)
 - QUADAS-2 assessments across all 4 domains: `data/quality_assessment/quadas2_assessment.csv`

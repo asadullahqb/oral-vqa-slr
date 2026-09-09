@@ -1,5 +1,5 @@
-• Review maps VLM and VQA approaches for oral lesion AI
-• 30 studies were synthesised from 2021–2026 across four databases
-• PEFT appears in 47% of studies; only 27% report deployment evidence
-• Only one study reports end-to-end latency on target hardware
-• No study evaluates explanation faithfulness for clinical safety
+• First synthesis mapping VLMs, edge deployment, and explainability for oral-lesion AI
+• 28 studies reviewed; 54% use VLMs yet only 29% report any deployment evidence
+• Architecture-Deployment Paradox: PEFT in 46% but latency data in only 4%
+• Zero studies evaluate explanation faithfulness despite widespread CoT rationales
+• Translational agenda proposed for sub-billion-parameter VLMs and edge benchmarking

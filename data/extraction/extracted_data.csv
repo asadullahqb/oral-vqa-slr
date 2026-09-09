@@ -1,31 +1,29 @@
 study_id,author_year,year,database_source,model_family,architecture,peft,peft_type,task_output,best_metric,best_metric_value,explainability,edge_status,real_device_hardware,latency_reported,memory_reported,quant_reported,dataset_source,oral_lesion_types
-1,Jubair et al. 2021,2021,Google Scholar,CNN,EfficientNet-B0,No,N/A,Classification/Diagnosis,Accuracy,NR,None,Real-device,Mobile device,Yes,No,No,Public (Jubair oral lesion dataset),Multiple oral lesions
-2,Figueroa et al. 2022,2022,Scopus,CNN,ResNet,No,N/A,Classification/Diagnosis,NR,NR,Attention maps,Cloud-only,N/A,No,No,No,Public (OUCL),Oral ulcer
-3,Ferrer-Sanchez et al. 2022,2022,Scopus,CNN,VGG,No,N/A,Classification/Diagnosis,NR,NR,LIME,Cloud-only,N/A,No,No,No,Institutional (proprietary),Leukoplakia dysplasia
-4,Alabi et al. 2022,2022,PubMed,CNN,Ensemble CNN,No,N/A,Classification/Diagnosis,NR,NR,SHAP/LIME,Real-device,Mobile device (clinical app),No,No,No,Institutional (proprietary),Oral lesion usability
-5,Adeoye et al. 2023,2023,PubMed,Classical ML,Ensemble ML + SHAP,No,N/A,Classification/Prognosis,NR,NR,SHAP,Real-device (Partial),NR,No,No,No,Institutional (proprietary),Oral lesion prognosis
-6,Bazi et al. 2023,2023,arXiv,VLM,CLIP-based VLM,Yes,LoRA,Classification/Diagnosis,NR,NR,NL explanation,Partial,NR,No,No,No,Institutional (proprietary),Multiple oral lesions
-7,Kouketsu et al. 2024,2024,Scopus,CNN,SSD Object Detection,No,N/A,Detection/Diagnosis,Sensitivity,93.9%,None,Partial,NR,No,No,No,Institutional (Kouketsu clinical),Oral lesion detection
-8,Rabinovici-Cohen et al. 2024,2024,Scopus,CNN,CNN Ensemble + Transfer Learning,No,N/A,Classification/Diagnosis,AUC,0.96,Grad-CAM,Real-device,Mobile app,No,No,No,Institutional (Rabinovici-Cohen cohort),Oral lesion malignancy
-9,Elbatel et al. 2024,2024,Scopus,CNN,EfficientNet (FD-SOS open-set),No,N/A,Classification/Diagnosis,NR,NR,None,Partial,NR,No,No,No,Public (OUCL),Oral lesion open-set
-10,Liu et al. 2024,2024,arXiv,VLM,BLIP-2,Yes,LoRA,VQA/Descriptive,NR,NR,None,Cloud-only,N/A,No,No,No,Mixed,Medical VQA (dental)
-11,Gao et al. 2025,2025,Scopus,Hybrid,ViT/Swin Transformer hybrid,No,N/A,Classification/Diagnosis,NR,NR,Attention,Partial,NR,No,No,No,Public (OUCL),Oral ulcer
-12,Sethuraman et al. 2025,2025,PubMed,CNN,DenseNet201,No,N/A,Classification/Diagnosis,NR,NR,None,Partial,NR,No,No,No,Institutional (proprietary),Oral cancer
-13,Sharma et al. 2025,2025,Scopus,CNN,MobileNet (mobile app),No,N/A,Classification/Diagnosis,Accuracy,94.0%,None,Real-device,Mobile (Android app),No,No,No,Institutional (proprietary),Oral lesion classification
-14,Cimino et al. 2025,2025,Scopus,Hybrid,DL + CBR,No,N/A,VQA/Descriptive,NR,NR,CBR retrieval,Cloud-only,N/A,No,No,No,Institutional (proprietary),Oral lesion CBR
+1,Sethuraman et al. 2025,2025,PubMed,CNN,DenseNet201,No,N/A,Classification/Diagnosis,NR,NR,None,Partial,NR,No,No,No,Institutional (proprietary),Oral cancer
+2,Sharma et al. 2025,2025,Scopus,CNN,MobileNet (mobile app),No,N/A,Classification/Diagnosis,Accuracy,94.0%,None,Real-device,Mobile (Android app),No,No,No,Institutional (proprietary),Oral lesion classification
+3,Bazi et al. 2023,2023,arXiv,VLM,CLIP-based VLM,Yes,LoRA,Classification/Diagnosis,NR,NR,NL explanation,Partial,NR,No,No,No,Institutional (proprietary),Multiple oral lesions
+4,Hosokawa et al. 2026,2026,Scopus,VLM,GPT-based VLM (API),No,API-only,VQA/Descriptive,NR,NR,NL explanation,Cloud-only,N/A,No,No,No,Institutional (proprietary),Oral lesion VQA
+5,de Chauveron et al. 2026,2026,Scopus,Hybrid,Multi-CV Comparison (VLM LLaVA),Yes,LoRA,Detection/Diagnosis,F1,0.89,NR,Cloud-only,N/A,No,No,No,Institutional (proprietary),Oral lesion detection
+6,Chilet-Martos et al. 2025,2025,Scopus,CNN,CNN + XAI (Grad-CAM),No,N/A,Classification/Diagnosis,NR,NR,Grad-CAM,Real-device,Mobile device,No,No,No,Institutional (proprietary),Oral lesion classification
+7,Hassanein et al. 2025,2025,Google Scholar,VLM,Gemini Pro 2.5 (API),No,API-only,VQA/Descriptive,Top-3 Accuracy,82%,NL explanation (CoT),Cloud-only,N/A,No,No,No,Institutional (proprietary),Oral lesion classification
+8,Sukhanova et al. 2026,2026,Google Scholar,VLM,Med-PaLM M (VLM),Yes,LoRA,VQA/Descriptive,NR,NR,NL explanation,Partial,NR,No,No,No,Institutional (proprietary),Medical VQA (oral)
+9,Sundar et al. 2026,2026,Google Scholar,Classical ML,Classical ML + XAI (SHAP/LIME),No,N/A,Classification/Diagnosis,NR,NR,SHAP/LIME,Real-device,Mobile device,No,No,No,Institutional (proprietary),Oral lesion
+10,Zhang et al. 2025 (DentalGPT),2025,arXiv,VLM,DentalGPT,Yes,LoRA,Report/Report generation,NR,NR,Chain-of-Thought,Cloud-only,N/A,No,No,No,Institutional (DentalGPT dataset),Dental VQA
+11,Liu et al. 2025 (DentVLM),2025,Research Square,VLM,DentVLM,Yes,LoRA,VQA/Descriptive,NR,NR,Attention,Cloud-only,N/A,No,No,No,Institutional (proprietary),Dental VQA
+12,Cimino et al. 2025,2025,Scopus,Hybrid,DL + CBR,No,N/A,VQA/Descriptive,NR,NR,CBR retrieval,Cloud-only,N/A,No,No,No,Institutional (proprietary),Oral lesion CBR
+13,Nayak et al. 2026,2026,arXiv,VLM,Context-Guided MoE (VLM),Yes,LoRA (Zero-shot MLLM),VQA/Diagnosis,Accuracy,91.2%,Chain-of-Thought,Partial,NR,No,No,No,Institutional (Nayak et al. internal),Oral lesion VQA
+14,Zhan et al. 2025,2025,Scopus,VLM,GPT-4 (API),No,API-only,VQA/Descriptive,NR,NR,NL explanation,Cloud-only,N/A,No,No,No,Institutional (Zhan et al.),Oral lesion VQA
 15,Hao et al. 2025,2025,arXiv,VLM,OralGPT-Omni (LLaVA-based),Yes,QLoRA,VQA/Descriptive,NR,NR,Chain-of-Thought,Cloud-only,N/A,No,No,Yes,Institutional (Hao et al. internal),Dental/oral multi-task
-16,Zhang et al. 2025 (DentalGPT),2025,arXiv,VLM,DentalGPT,Yes,LoRA,Report/Report generation,NR,NR,Chain-of-Thought,Cloud-only,N/A,No,No,No,Institutional (DentalGPT dataset),Dental VQA
-17,Zhang et al. 2025 (SegORG),2025,Scopus,VLM,SegORG (SegFormer + Qwen2.5),Yes,LoRA (Visual Mapper),Detection/Diagnosis,BLEU-4,0.291,Report generation,Cloud-only,N/A,No,No,No,Institutional (SegORG dataset),Oral lesion segmentation + report
-18,Zhang et al. 2025 (OralGPT),2025,arXiv,VLM,OralGPT (2-Stage VLM),Yes,LoRA (Visual Augmentation),VQA/Descriptive,Accuracy,87.5%,NL explanation,Cloud-only,N/A,No,No,No,Institutional (OralGPT dataset),Oral lesion VQA
-19,Li et al. 2025,2025,Scopus,Hybrid,OMMT-PredNet (CNN + EHR),No,N/A,Classification/Diagnosis,AUC,0.959,None,Cloud-only,N/A,No,No,No,Institutional (Li et al. leukoplakia),Leukoplakia malignant transformation
-20,Zhan et al. 2025,2025,Scopus,VLM,GPT-4 (API),No,API-only,VQA/Descriptive,NR,NR,NL explanation,Cloud-only,N/A,No,No,No,Institutional (Zhan et al.),Oral lesion VQA
-21,Hassanein et al. 2025,2025,Google Scholar,VLM,Gemini Pro 2.5 (API),No,API-only,VQA/Descriptive,Top-3 Accuracy,82%,NL explanation (CoT),Cloud-only,N/A,No,No,No,Institutional (proprietary),Oral lesion classification
-22,Chilet-Martos et al. 2025,2025,Scopus,CNN,CNN + XAI (Grad-CAM),No,N/A,Classification/Diagnosis,NR,NR,Grad-CAM,Real-device,Mobile device,No,No,No,Institutional (proprietary),Oral lesion classification
-23,Sundar et al. 2026,2026,Google Scholar,Classical ML,Classical ML + XAI (SHAP/LIME),No,N/A,Classification/Diagnosis,NR,NR,SHAP/LIME,Real-device,Mobile device,No,No,No,Institutional (proprietary),Oral lesion
-24,de Chauveron et al. 2026,2026,Scopus,Hybrid,Multi-CV Comparison (VLM LLaVA),Yes,LoRA,Detection/Diagnosis,F1,0.89,NR,Cloud-only,N/A,No,No,No,Institutional (proprietary),Oral lesion detection
-25,Hosokawa et al. 2026,2026,Scopus,VLM,GPT-based VLM (API),No,API-only,VQA/Descriptive,NR,NR,NL explanation,Cloud-only,N/A,No,No,No,Institutional (proprietary),Oral lesion VQA
-26,Sukhanova et al. 2026,2026,Google Scholar,VLM,Med-PaLM M (VLM),Yes,LoRA,VQA/Descriptive,NR,NR,NL explanation,Partial,NR,No,No,No,Institutional (proprietary),Medical VQA (oral)
-27,Nayak et al. 2026,2026,arXiv,VLM,Context-Guided MoE (VLM),Yes,LoRA (Zero-shot MLLM),VQA/Diagnosis,Accuracy,91.2%,Chain-of-Thought,Partial,NR,No,No,No,Institutional (Nayak et al. internal),Oral lesion VQA
-28,Jang et al. 2026,2026,Scopus,VLM,GPT-4V fine-tuned (VLM pipeline),Yes,LoRA,VQA/Descriptive,NR,NR,NL explanation,Cloud-only,N/A,No,No,No,Institutional (proprietary),Oral lesion VQA
-29,Ramit et al. 2026 (Chilet-Martos),2026,Scopus,VLM,BioViL-T (VLM),Yes,LoRA,Report/Report generation,NR,NR,NR,Cloud-only,N/A,No,No,No,Institutional (proprietary),Oral lesion report
-30,Parola et al. 2024,2024,Google Scholar,Hybrid,IDL + CBR,No,N/A,Classification/Diagnosis,NR,NR,CBR retrieval,Real-device,Mobile device,No,No,No,Institutional (proprietary),Oral lesion CBR classification
+16,Zhang et al. 2025 (SegORG),2025,Scopus,VLM,SegORG (SegFormer + Qwen2.5),Yes,LoRA (Visual Mapper),Detection/Diagnosis,BLEU-4,0.291,Report generation,Cloud-only,N/A,No,No,No,Institutional (SegORG dataset),Oral lesion segmentation + report
+17,Liu et al. 2024,2024,arXiv,VLM,BLIP-2,Yes,LoRA,VQA/Descriptive,NR,NR,None,Cloud-only,N/A,No,No,No,Mixed,Medical VQA (dental)
+18,Kouketsu et al. 2024,2024,Scopus,CNN,SSD Object Detection,No,N/A,Detection/Diagnosis,Sensitivity,93.9%,None,Partial,NR,No,No,No,Institutional (Kouketsu clinical),Oral lesion detection
+19,Rabinovici-Cohen et al. 2024,2024,Scopus,CNN,CNN Ensemble + Transfer Learning,No,N/A,Classification/Diagnosis,AUC,0.96,Grad-CAM,Real-device,Mobile app,No,No,No,Institutional (Rabinovici-Cohen cohort),Oral lesion malignancy
+20,Elbatel et al. 2024,2024,Scopus,CNN,EfficientNet (FD-SOS open-set),No,N/A,Classification/Diagnosis,NR,NR,None,Partial,NR,No,No,No,Public (OUCL),Oral lesion open-set
+21,Zhang et al. 2025 (OralGPT),2025,arXiv,VLM,OralGPT (2-Stage VLM),Yes,LoRA (Visual Augmentation),VQA/Descriptive,Accuracy,87.5%,NL explanation,Cloud-only,N/A,No,No,No,Institutional (OralGPT dataset),Oral lesion VQA
+22,Parola et al. 2024,2024,Google Scholar,Hybrid,IDL + CBR,No,N/A,Classification/Diagnosis,NR,NR,CBR retrieval,Real-device,Mobile device,No,No,No,Institutional (proprietary),Oral lesion CBR classification
+23,Li et al. 2025,2025,Scopus,Hybrid,OMMT-PredNet (CNN + EHR),No,N/A,Classification/Diagnosis,AUC,0.959,None,Cloud-only,N/A,No,No,No,Institutional (Li et al. leukoplakia),Leukoplakia malignant transformation
+24,Adeoye et al. 2023,2023,PubMed,Classical ML,Ensemble ML + SHAP,No,N/A,Classification/Prognosis,NR,NR,SHAP,Real-device (Partial),NR,No,No,No,Institutional (proprietary),Oral lesion prognosis
+25,Figueroa et al. 2022,2022,Scopus,CNN,ResNet,No,N/A,Classification/Diagnosis,NR,NR,Attention maps,Cloud-only,N/A,No,No,No,Public (OUCL),Oral ulcer
+26,Alabi et al. 2022,2022,PubMed,CNN,Ensemble CNN,No,N/A,Classification/Diagnosis,NR,NR,SHAP/LIME,Real-device,Mobile device (clinical app),No,No,No,Institutional (proprietary),Oral lesion usability
+27,Ferrer-Sanchez et al. 2022,2022,Scopus,CNN,VGG,No,N/A,Classification/Diagnosis,NR,NR,LIME,Cloud-only,N/A,No,No,No,Institutional (proprietary),Leukoplakia dysplasia
+28,Jubair et al. 2021,2021,Google Scholar,CNN,EfficientNet-B0,No,N/A,Classification/Diagnosis,Accuracy,NR,None,Real-device,Mobile device,Yes,No,No,Public (Jubair oral lesion dataset),Multiple oral lesions

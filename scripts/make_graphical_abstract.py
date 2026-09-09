@@ -42,7 +42,7 @@ header_ax.text(0.5, 0.6,
     ha="center", va="center", fontsize=11, fontweight="bold",
     color=C_WHITE, transform=header_ax.transAxes)
 header_ax.text(0.5, 0.18,
-    "Computer Methods and Programs in Biomedicine  |  30 studies (2021–2026)  |  451 → 30 included",
+    "Computer Methods and Programs in Biomedicine  |  28 studies (2021–2026)  |  451 → 28 included",
     ha="center", va="center", fontsize=7.5, color="#AED6F1",
     transform=header_ax.transAxes)
 
@@ -78,7 +78,7 @@ funnel_data = [
     (451, "Records identified"),
     (353, "After deduplication"),
     (66,  "Full-text assessed"),
-    (30,  "Studies included"),
+    (28,  "Studies included"),
 ]
 colours = [C_BLUE, C_BLUE, C_TEAL, C_GREEN]
 
@@ -107,7 +107,7 @@ for i, ((n, label), ystart, wid, col) in enumerate(
                                      lw=1.2, mutation_scale=10))
 
 ax1.text(0.5, 0.07,
-         "6 databases + Google Scholar\nJan 2021 – May 2026",
+         "4 databases\nJan 2021 – May 2026",
          ha="center", va="center", fontsize=6.2, color=C_TEXT,
          style="italic")
 
@@ -118,9 +118,9 @@ ax1.text(0.5, 0.07,
 ax2 = make_panel(lefts[1], "Risk of Bias (QUADAS-2)")
 
 domains  = ["Patient\nSelection", "Index\nTest", "Reference\nStandard", "Flow &\nTiming"]
-low_pct  = [40, 55, 35, 45]
-unc_pct  = [38, 30, 42, 35]
-high_pct = [22, 15, 23, 20]
+low_pct  = [39, 39, 71, 46]
+unc_pct  = [32, 18, 18, 29]
+high_pct = [29, 43, 11, 25]
 
 bar_w = 0.14
 y_positions = [0.75, 0.57, 0.39, 0.21]

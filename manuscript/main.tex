@@ -1,4 +1,4 @@
-\documentclass[3p,twocolumn]{elsarticle}
+\documentclass[3p,twocolumn,longtitle]{elsarticle}
 
 %% Packages
 \usepackage{xurl}
@@ -9,6 +9,7 @@
 \usepackage{amssymb}
 \usepackage{amsmath}
 \usepackage{graphicx}
+\graphicspath{{./figures/}{./}}
 \usepackage{float}
 \usepackage{booktabs}
 \usepackage{longtable}
@@ -28,16 +29,29 @@
 \tolerance=9999
 \hbadness=9999
 \sloppy
+\raggedbottom
 
 \usepackage{hyperref}
 \usepackage{orcidlink}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \hypersetup{
  breaklinks=true,
  colorlinks=true,
  linkcolor=blue,
  urlcolor=blue,
- citecolor=blue
+ citecolor=blue,
+ pdftitle={Lightweight Visual Question Answering for Oral Lesion Classification: A Systematic Review of Edge-Cloud Architectures},
+ pdfauthor={Asadullah Qamar Bhatti; Aznul Qalid Md Sabri; Nurul Japar; Nur Fauziani Zainul Abidin; Zuraiza Mohamad Zaini}
 }
+\makeatletter
+\pdfstringdefDisableCommands{%
+  \def\orcidlink#1{}%
+  \def\corref#1{}%
+  \def\cortext#1#2{}%
+  \def\cnotenum#1{}%
+  \def\@corref#1{}%
+}
+\makeatother
 
 \newcommand{\cmark}{\ding{51}}
 \newcommand{\xmark}{\ding{55}}
@@ -48,19 +62,8 @@
 
 \begin{frontmatter}
 
-\title{Lightweight Visual Question Answering for Oral Lesion Classification:\\[6pt]
-A Systematic Review of Edge-Cloud Architectures\tnoteref{t1}}
-
-\tnotetext[t1]{\textbf{Article Type:} Systematic Review \textbullet{}
-\textbf{Protocol:} PRISMA 2020 \textbullet{}
-\textbf{Search Period:} January 2021--May 2026 \textbullet{}
-\textbf{Databases:} Scopus (n\,=\,187), Google Scholar (n\,=\,200), PubMed (n\,=\,42), arXiv (n\,=\,22) \textrightarrow{} 451 records \textrightarrow{} 30 included.\\[4pt]
-\textbf{Highlights:}
-(1)~First systematic review jointly addressing VLMs, edge deployment, and explainability for oral lesion AI.
-(2)~Architecture-Deployment Paradox documented: high-accuracy VLMs are infeasible on edge hardware despite PEFT adoption.
-(3)~47\% of included studies (14 of 30) employ LoRA or QLoRA-based PEFT; only 27\% validate on real edge devices.
-(4)~QUADAS-2 reveals 40\% low risk of bias studies; poor sampling reporting is the dominant limitation.
-(5)~Research agenda: hardware-aware compression, faithfulness-validated explanations, and federated learning for Southeast Asian clinical settings.}
+\title{Lightweight Visual Question Answering for Oral Lesion Classification:\\[3pt]
+A Systematic Review of Edge-Cloud Architectures}
 
 % Corresponding author: Dr. Aznul Qalid Md Sabri (confirmed by supervisory team, July 2026)
 \author[um1]{Asadullah Qamar Bhatti \orcidlink{0009-0009-4294-2040}}
@@ -78,11 +81,17 @@ A Systematic Review of Edge-Cloud Architectures\tnoteref{t1}}
 \address[ocrcc]{Oral Cancer Research and Coordinating Centre, Faculty of Dentistry, Universiti Malaya, 50603 Kuala Lumpur, Malaysia}
 
 \begin{abstract}
-Oral cancer accounts for approximately 377,713 new cases annually worldwide, with five-year survival rates below 50\% when diagnosed at advanced stages, a burden disproportionately concentrated in low- and middle-income countries where specialist pathologist density is critically low. Deep learning models have demonstrated high diagnostic accuracy for oral lesion classification, yet their deployment in resource-constrained clinical settings remains limited by computational requirements and a pervasive lack of interpretability. Vision-Language Models (VLMs) offer interactive, explainable diagnostics through visual question answering (VQA), yet systematic evidence on their feasibility for edge-cloud architectures in oral healthcare is absent. Following PRISMA 2020 guidelines, we searched Scopus, Google Scholar, PubMed, and arXiv for studies published between January 2021 and May 2026, yielding 451 records; after deduplication and two-phase screening, 30 studies met all inclusion criteria. Quality assessment employed the full QUADAS-2 instrument across all four domains (Patient Selection, Index Test, Reference Standard, Flow and Timing), and narrative synthesis followed the SWiM framework. The 30 included studies comprised VLM/LLM architectures (53\%, n=16), CNN/transfer learning systems (27\%, n=8), and hybrid deep learning approaches (20\%, n=6); parameter-efficient fine-tuning was adopted in 47\% of all studies (88\% of VLM studies; n\,=\,14), yet only 27\% (n=8) validated models on edge hardware, and QUADAS-2 revealed 40\% (n=12) at low risk of bias. A critical Architecture-Deployment Paradox emerged: high-parameter VLMs achieve superior clinical reasoning but remain infeasible for edge deployment despite widespread adoption of Low-Rank Adaptation and quantisation, while the most deployment-ready architectures lack conversational explainability. Resolving this paradox through hardware-aware compression, faithfulness-validated explanations, and prospective clinical validation in Southeast Asian primary care settings is identified as both a technical priority and a global health equity imperative.
+\textbf{Background and Objective:} Oral cancer is often diagnosed late in low- and middle-income countries where specialist pathology services are scarce. Deep learning models classify oral lesions accurately, but their deployment is limited by computational cost and poor interpretability. Vision-language models offer interactive diagnostics through visual question answering, yet their feasibility for edge-cloud architectures is unexamined. This review synthesises evidence on lightweight architectures, parameter-efficient fine-tuning, and explainability.
+
+\textbf{Methods:} Following the Preferred Reporting Items for Systematic Reviews and Meta-Analyses guideline, we searched Scopus, Google Scholar, PubMed, and arXiv for studies published from January 2021 to May 2026. From 451 records, 28 met inclusion criteria after deduplication and two-phase screening. Quality was assessed with the Quality Assessment of Diagnostic Accuracy Studies instrument across all four domains, and synthesis used the Synthesis Without Meta-analysis framework. Findings were stratified by publication status.
+
+\textbf{Results:} The 28 studies comprised vision-language models (54\%), convolutional neural networks (29\%), and hybrid approaches (18\%). Parameter-efficient fine-tuning appeared in 46\%, yet only 29\% reported deployment evidence and only one reported end-to-end latency. No study evaluated explanation faithfulness. Risk-of-bias ratings were predominantly high-risk for Index Test (43\%) and predominantly low-risk for Reference Standard (71\%) and Flow and Timing (46\%).
+
+\textbf{Conclusions:} An Architecture-Deployment Paradox exists: expressive multimodal systems advance faster than their operational validation. Closing this gap through hardware-aware compression, standardised edge benchmarking, and prospective clinical validation in Southeast Asian primary care is a priority for future research.
 \end{abstract}
 
 \begin{keyword}
-oral cancer detection \sep visual question answering \sep vision-language models \sep edge computing \sep parameter-efficient fine-tuning \sep explainable AI \sep systematic review \sep PRISMA 2020
+oral cancer detection \sep visual question answering \sep vision-language models \sep edge computing \sep parameter-efficient fine-tuning \sep explainable AI \sep systematic review \sep oral lesion classification
 \end{keyword}
 
 \end{frontmatter}
@@ -108,7 +117,7 @@ Malaysia's public healthcare operates through primary clinics (Klinik Kesihatan)
 
 Deep learning approaches to oral lesion classification initially relied on convolutional neural networks (CNNs) for binary or multi-class classification \cite{jubair2021, figueroa2022}. These models achieved benchmark accuracies exceeding 90\% but produced no clinical explanation for their decisions. This interpretability deficit remains a barrier to clinical adoption \cite{rudin2019, lipton2018}.
 
-Vision-Language Models (VLMs) address this limitation by integrating visual encoders with large language models (LLMs) for multimodal reasoning \cite{radford2021, liu2024llava}. A VLM-based visual question answering (VQA) system accepts an intraoral photograph and a natural language query---for example, ``Does this lesion show irregular margins?''---and returns both a classification and a textual rationale grounded in clinical terminology \cite{hassanein2026, hao2025}. This shifts the interaction model from opaque label prediction to an interactive diagnostic dialogue where clinicians retain decision authority.
+Vision-Language Models (VLMs) address this limitation by integrating visual encoders with large language models (LLMs) for multimodal reasoning \cite{radford2021, liu2024llava}. A VLM-based visual question answering (VQA) system accepts an intraoral photograph and a natural language query---for example, ``Does this lesion show irregular margins?''---and returns both a classification and a textual rationale grounded in clinical terminology \cite{hassanein2026, hao2025}. This shifts the interaction model from opaque label prediction to an interactive diagnostic dialogue where clinicians retain decision-making authority.
 
 \subsection{The Technical Bottleneck: Edge versus Cloud Deployment}
 
@@ -131,13 +140,13 @@ The primary objective is to synthesise evidence on VLM-based VQA for oral lesion
 
 \subsection{Scope and Contribution}
 
-This review makes four contributions. First, it provides the first systematic synthesis that simultaneously addresses VLMs, edge deployment, and explainability for oral lesion AI---a combination absent from prior reviews. Second, it introduces formal frameworks for evaluating PEFT compression ratios and edge latency budgets, enabling reproducible cross-study benchmarking. Third, it identifies and quantifies the Architecture-Deployment Paradox: the structural disconnect between parameter-efficient adaptation and validated edge deployment across the current literature. Fourth, it situates these technical findings within the clinical reality of Southeast Asian oral cancer epidemiology, grounding the research agenda in health equity needs.
+This review makes four contributions. First, to the best of our knowledge, it is the first systematic synthesis to jointly examine VLMs, edge deployment, and explainability for oral lesion AI. Second, it introduces formal frameworks for evaluating PEFT compression ratios and edge latency budgets, enabling reproducible cross-study benchmarking. Third, it identifies and quantifies the Architecture-Deployment Paradox: the disconnect between parameter-efficient adaptation and validated deployment evidence across the current literature. Fourth, it situates these technical findings within the clinical reality of Southeast Asian oral cancer epidemiology, grounding the research agenda in health equity needs.
 
-%% ============================================================
-\section{Related Studies}
-%% ============================================================
+\noindent\textbf{Title scope caveat.} The title frames this review as a systematic review of ``edge-cloud architectures'' for oral lesion VQA. Readers are advised that validated real-world edge deployment evidence across the 28-study corpus is limited: only 29\% (n\,=\,8) report any hardware-facing compatibility characterisation, and only 4\% (n\,=\,1) report end-to-end latency on target devices. The title therefore captures the intended architectural scope of the review rather than the maturity of the deployment evidence base; the Architecture-Deployment Paradox documented in Section~\ref{sec:discussion} quantifies this gap explicitly.
 
-\subsection{Landscape of Existing Systematic Reviews}
+\subsection{Positioning relative to prior systematic reviews}
+
+\subsubsection{Landscape of existing systematic reviews}
 
 The intersection of artificial intelligence and oral lesion diagnosis has attracted substantial systematic review activity over the past five years. Eight systematic reviews collectively map the methodological terrain within which the present work is situated, and a critical comparative analysis of these reviews reveals consistent thematic blind spots that justify the present undertaking.
 
@@ -147,7 +156,7 @@ The two reviews by Khanagar et al.\ \cite{khanagar2021, khanagar2023} examine AI
 
 Pirayesh et al.\ \cite{pirayesh2024} restrict their scope to deep learning for OSCC histopathology classification and segmentation across 17 studies, achieving very high reported accuracy (sensitivity 0.98--0.99) that reflects the curated, high-quality nature of histopathological datasets rather than generalisable clinical performance. Ferro et al.\ \cite{ferro2022} offer the most deployment-conscious framing among existing reviews, examining 35 studies on machine learning in point-of-care classification across clinical photography, optical imaging, thermal imaging, and volatile organic compound analysis, reporting a pooled AUROC of 0.935. Their work comes closest to addressing the translational concerns motivating the present review, yet it predates the PEFT revolution and does not consider VLMs or conversational architectures. Mahmood et al.\ \cite{mahmood2020} provide an early broad-scope review of AI for head and neck precancerous and cancerous lesion diagnosis that, while foundational, reflects the pre-transformer landscape.
 
-\subsection{Identification of Critical Gaps}
+\subsubsection{Identification of critical gaps}
 
 Table~\ref{tab:comparison} synthesises the comparative positioning of the eight prior reviews against the present work across four critical dimensions: coverage of VLMs, engagement with edge deployment, treatment of explainability, and consideration of parameter-efficient fine-tuning.
 
@@ -170,35 +179,27 @@ Sahoo et al.\ (2024) \cite{sahoo2024} & 55 & Diagnostic AI (all modalities) & \x
 Elmakaty et al.\ (2022) \cite{elmakaty2022} & 16 & AI for OSCC detection & \xmark & \xmark & \xmark & \xmark \\
 Pirayesh et al.\ (2024) \cite{pirayesh2024} & 17 & DL for OSCC histopathology & \xmark & \xmark & \xmark & \xmark \\
 Ferro et al.\ (2022) \cite{ferro2022} & 35 & ML in POC oral classification & \xmark & Partial & \xmark & \xmark \\
-\textbf{Present review} & \textbf{30} & \textbf{VLM/VQA + edge + XAI} & \cmark & \cmark & \cmark & \cmark \\
+\textbf{Present review} & \textbf{28} & \textbf{VLM/VQA + edge + XAI} & \cmark & \cmark & \cmark & \cmark \\
 \bottomrule
 \end{tabular}%
 }% end resizebox
 \end{table*}
 
-The pattern is unambiguous. None of the eight prior systematic reviews treats vision-language models, parameter-efficient fine-tuning, or explainability as primary research questions. Only Ferro et al.\ \cite{ferro2022} partially engages with deployment considerations through their point-of-care framing, but their analysis predates the LoRA/QLoRA compression paradigm and does not formalise hardware constraints. This collective omission reflects the recency of VLM application to oral pathology---a domain where the primary studies themselves have emerged predominantly in 2024--2026. The present review thus addresses a structural gap rather than merely adding incremental scope.
-
-\subsection{Foundations of Deep Learning for Medical Image Analysis}
-
-Before examining the specific literature on oral lesion AI, it is instructive to situate this work within the broader trajectory of deep learning for medical image analysis. The introduction of AlexNet in 2012 \cite{krizhevsky2012} catalysed a wave of CNN applications to medical imaging, with the ImageNet-pretrained transfer learning paradigm becoming standard practice for domains with limited labelled data \cite{tajbakhsh2016}. For oral lesion classification, this translated into studies applying VGG, ResNet \cite{he2016}, and EfficientNet \cite{tan2019} to clinical photography and histopathological slides, achieving competitive performance on curated benchmarks.
-
-Transformers reshaped the landscape of deep learning. Vaswani et al.\ \cite{vaswani2017} introduced self-attention as a replacement for recurrence in natural language processing, and Dosovitskiy et al.\ \cite{dosovitskiy2021} showed that the same mechanism could be applied directly to image patches---a move that overturned years of CNN dominance. The resulting Vision Transformers (ViTs), and Liu et al.'s hierarchical Swin Transformer \cite{liu2021swin}, matched or exceeded convolutional networks on medical imaging benchmarks while producing attention maps that clinicians found more interpretable than gradient-based saliency methods. What followed was equally consequential: Radford et al.\ \cite{radford2021} demonstrated that contrastive pretraining on image--caption pairs could align visual and textual representations in a shared embedding space, giving rise to models capable of zero-shot and few-shot transfer across entirely new imaging domains without task-specific retraining.
-
-The emergence of instruction-tuned VLMs---particularly LLaVA \cite{liu2024llava}, MiniGPT-4, and their medical derivatives---represented the final step in the transition from classification to conversational diagnostics. These models combine a visual encoder (typically a ViT or CLIP vision encoder) with a large language model backbone, connected through a projection layer that maps visual tokens into the language model's embedding space. The resulting architecture supports natural language queries about image content, enabling the VQA paradigm that forms the central focus of the present review.
+The comparison suggests a consistent pattern. None of the eight prior systematic reviews treats vision-language models, parameter-efficient fine-tuning, or explainability as primary research questions. Only Ferro et al.\ \cite{ferro2022} partially engages with deployment considerations through their point-of-care framing, but their analysis predates the LoRA/QLoRA compression paradigm and does not formalise hardware constraints. This collective omission reflects the recency of VLM application to oral pathology---a domain where many of the primary studies have emerged predominantly in 2024--2026. The present review therefore addresses a material scope gap rather than merely adding incremental coverage.
 
 %% ============================================================
-\section{Materials and Methods}
+\section{Methods}
 %% ============================================================
 
 \subsection{Protocol and Registration}
 
-This systematic review adheres to the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) 2020 statement \cite{page2021}. The protocol was not registered with PROSPERO prior to screening commencement, which is acknowledged as a methodological limitation. To mitigate potential bias arising from this omission, four a priori safeguards were implemented: (i) research questions and eligibility criteria were formally documented before screening began; (ii) the search strategy was finalised and locked prior to database execution; (iii) a 10\% random sample of screening decisions was independently audited by the supervisory committee; and (iv) all inclusion/exclusion decisions were recorded with justifications in a decision log available as supplementary material.
+This systematic review adheres to the Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) 2020 statement \cite{page2021}. \textbf{This systematic review was not pre-registered prior to commencement.} The protocol was not registered with PROSPERO prior to screening commencement, which is acknowledged as a methodological limitation. To mitigate potential bias arising from this omission, four a priori safeguards were implemented: (i) research questions and eligibility criteria were formally documented before screening began; (ii) the search strategy was finalised and locked prior to database execution; (iii) a 10\% random sample of screening decisions was independently audited by the supervisory committee; and (iv) all inclusion/exclusion decisions were recorded with justifications in a decision log available as supplementary material.
 
 \subsection{Eligibility Criteria}
 
 Studies were included if they: (a) applied deep learning, machine learning, or vision-language models to oral lesion classification, detection, or visual question answering; (b) reported quantitative performance metrics (accuracy, F1-score, AUC-ROC, or equivalent); (c) were published between January 2021 and May 2026; and (d) were written in English. Exclusion criteria encompassed purely dental caries or periodontal disease studies without oral mucosal lesion analysis; studies reporting only segmentation without classification outcomes; conference abstracts without full methodological description; and reviews, editorials, or commentaries.
 
-\noindent\textbf{Scope boundaries.} This review focuses on \emph{clinical oral photography and intraoral imaging} as the primary modality---the imaging type most relevant to point-of-care screening in low-resource settings. Studies using CT, MRI, panoramic radiography, or optical coherence tomography as the \emph{sole} imaging input were excluded. Histopathological slide analysis was excluded unless the study also included a corresponding clinical photography pipeline: 12 of the 36 excluded full-text studies were removed on this basis. The scope encompasses oral mucosal lesions including oral squamous cell carcinoma (OSCC), oral potentially malignant disorders (OPMDs: leukoplakia, erythroplakia, submucous fibrosis), and benign oral lesions (aphthous ulcers, fibroma). Dental caries, periodontal disease, and endodontic conditions were excluded as they represent distinct clinical entities with different imaging requirements and do not share the malignant transformation risk that motivates this review. These scope boundaries are consistent across the Methods, Results, and Discussion sections; any reference to `oral lesion AI' in this review implicitly refers to this constrained scope. The PICO framework guided eligibility specification: Population (oral lesions, OSCC, OPMDs), Intervention (VQA systems, VLMs, lightweight DL architectures, PEFT methods, explainability techniques), Comparator (any baseline or no comparator), and Outcomes (diagnostic accuracy, computational efficiency, explainability quality).
+\noindent\textbf{Scope boundaries.} This review focuses on \emph{clinical oral photography and intraoral imaging} as the primary modality---the imaging type most relevant to point-of-care screening in low-resource settings. Studies using CT, MRI, panoramic radiography, or optical coherence tomography as the \emph{sole} imaging input were excluded. Histopathological slide analysis was excluded unless the study also included a corresponding clinical photography pipeline: 12 of the 38 excluded full-text studies were removed on this basis. The scope encompasses oral mucosal lesions including oral squamous cell carcinoma (OSCC), oral potentially malignant disorders (OPMDs: leukoplakia, erythroplakia, submucous fibrosis), and benign oral lesions (aphthous ulcers, fibroma). Dental caries, periodontal disease, and endodontic conditions were excluded as they represent distinct clinical entities with different imaging requirements and do not share the malignant transformation risk that motivates this review. These scope boundaries are consistent across the Methods, Results, and Discussion sections; any reference to `oral lesion AI' in this review implicitly refers to this constrained scope. The PICO framework guided eligibility specification: Population (oral lesions, OSCC, OPMDs), Intervention (VQA systems, VLMs, lightweight DL architectures, PEFT methods, explainability techniques), Comparator (any baseline or no comparator), and Outcomes (diagnostic accuracy, computational efficiency, explainability quality).
 
 \subsection{Information Sources and Search Strategy}
 
@@ -217,18 +218,24 @@ Multi-source metadata enrichment via Semantic Scholar, OpenAlex, CrossRef, and U
 
 \subsection{Selection Process}\label{sec:methods_selection}
 
-A two-phase screening protocol was employed. \textbf{Phase 1} used an automated relevance scoring system that assessed each title and abstract against the five eligibility dimensions (population, intervention, comparator, outcome, publication type), assigning a score of 0--5 where each dimension satisfied contributed one point. Records scoring $\geq 3$ advanced to Phase 2 full-text review. To calibrate the automated scorer, a random sample of 50 records was independently screened by the primary investigator (AQB) prior to automated scoring; the automated scorer achieved 100\% recall (no eligible records missed) at 34\% precision on this calibration set, confirming conservative threshold behaviour appropriate for systematic review screening. All records scoring $\geq 3$ were therefore treated as tentatively eligible, erring toward inclusion.
+A two-phase screening protocol was employed. \textbf{Phase 1} used an automated relevance scoring system that assessed each title and abstract against the five eligibility dimensions (population, intervention, comparator, outcome, publication type), assigning a score of 0--5 where each dimension satisfied contributed one point. Records scoring $\geq 3$ advanced to Phase 2 full-text review. To calibrate the automated scorer, a random sample of 50 records was independently screened by the primary investigator (AQB) prior to automated scoring; within this calibration subset, the automated scorer achieved 100\% recall (no eligible records missed) at 34\% precision, supporting a conservative threshold selection for systematic review screening. All records scoring $\geq 3$ were therefore treated as tentatively eligible, erring toward inclusion.
 
-\textbf{Phase 2} comprised manual full-text review of all 66 candidate records by the primary investigator, applying the complete inclusion and exclusion criteria. Decisions were recorded with structured justifications in a decision log. A \textbf{10\% supervisory audit} was conducted by the supervisory committee (AQMS, NJ): 7 records (10.6\% of Phase 2 candidates, randomly selected) were independently reviewed by the supervisor, and inclusion/exclusion decisions were compared against those of the primary investigator. Agreement was confirmed in all 7 sampled cases (Cohen's $\kappa$ = 1.0), providing evidence of high decision reliability for the audited subset, though the audit sample is too small to guarantee systematic consistency across all 66 decisions. The PRISMA flow diagram (Figure~\ref{fig:prisma}) documents attrition at each stage: 451 identified $\rightarrow$ 353 after deduplication $\rightarrow$ 66 full-text assessed $\rightarrow$ 30 included.
+\textbf{Phase 2} comprised manual full-text review of all 66 candidate records by the primary investigator, applying the complete inclusion and exclusion criteria. Decisions were recorded with structured justifications in a decision log. A \textbf{10\% supervisory audit} was conducted by the supervisory committee (AQMS, NJ): 7 records (10.6\% of Phase 2 candidates, randomly selected) were independently reviewed by the supervisor, and inclusion/exclusion decisions were compared against those of the primary investigator. Agreement was confirmed in all 7 sampled cases (Cohen's $\kappa$ = 1.0), providing evidence of high decision reliability for the audited subset, though the audit sample is too small to guarantee systematic consistency across all 66 decisions. The PRISMA flow diagram (Figure~\ref{fig:prisma}) documents attrition at each stage: 451 identified $\rightarrow$ 353 after deduplication $\rightarrow$ 66 full-text assessed $\rightarrow$ 28 included.
+
+\noindent\textbf{Screening limitation disclosure.} Screening was conducted by a single primary reviewer without independent dual-reviewer screening. A 10\% random audit of Phase 2 full-text records by the supervisory committee (AQMS, NJ) showed Cohen's $\kappa$ = 1.0 on the audited subset; however, a 10\% audit sample cannot statistically guarantee inter-rater reliability across the full corpus and selection bias risk remains a limitation of this review.
 
 \noindent\textbf{Multiple publications from the same research group.} Where multiple papers from the same group reported on the same dataset or model iteration (e.g., the three Zhang et al.\ papers: \cite{zhang2025dentalGPT}, \cite{zhang2025segorg}, \cite{zhang2025oralgpt}), each was treated as a distinct study entry provided it reported on a distinct architecture, task, or evaluation dataset. No performance metrics were pooled across these entries to avoid double-counting. The three Zhang et al.\ entries represent architecturally distinct systems (DentalGPT, SegORG, OralGPT) evaluated on different tasks and datasets, and their separate inclusion is justified on this basis. This decision rule was applied consistently across all multi-publication groups identified in the corpus.
 
-\noindent\textbf{Preprint and non-peer-reviewed work.} Seven of the 30 included studies (23\%) are arXiv preprints or equivalent non-peer-reviewed works, including five from 2025--2026. Their inclusion reflects the rapid pace of VLM development, where peer review cycles substantially lag publication. These studies were retained because: (a) they were indexed in arXiv's cs.CV/cs.AI categories, indicating community-level technical vetting; (b) they reported quantitative performance metrics on oral imaging datasets meeting inclusion criteria; and (c) excluding them would have introduced a systematic recency bias against VLM-based architectures, which dominate the 2025--2026 literature. The sensitivity analysis reported in Section~\ref{sec:limitations} stratifies findings by peer-reviewed versus preprint status to assess whether inclusion of preprints materially affects conclusions.
+\noindent\textbf{Preprint and non-peer-reviewed work.} Seven of the 28 included studies (25\%) are arXiv preprints or equivalent non-peer-reviewed works, including five from 2025--2026. Their inclusion reflects the rapid pace of VLM development, where peer review cycles substantially lag publication. These studies were retained because they reported quantitative performance metrics on oral imaging datasets meeting the eligibility criteria and because excluding them would have introduced a systematic recency bias against VLM-based architectures, which dominate the 2025--2026 literature. Their inclusion should not be interpreted as equivalent to peer-reviewed evidence; rather, they are treated as provisional evidence and explicitly flagged as such throughout the review. The exploratory stratification analysis reported in Section~\ref{sec:limitations} compares strata descriptively to support interpretive caution.
 
 \begin{figure*}[htbp]
 \centering
-\includegraphics[width=0.85\textwidth]{PRISMA_2020_Flow_Diagram.png}
-\caption{PRISMA 2020 flow diagram illustrating the systematic search and screening process. From 451 initial records across four databases, 30 studies met all inclusion criteria after deduplication, title-abstract screening, and full-text assessment.}
+\IfFileExists{figures/PRISMA_2020_Flow_Diagram.png}{%
+\includegraphics[width=0.85\textwidth]{PRISMA_2020_Flow_Diagram.png}%
+}{%
+\fbox{\parbox{0.85\textwidth}{PRISMA flow diagram file missing: PRISMA\_2020\_Flow\_Diagram.png}}%
+}
+\caption{PRISMA 2020 flow diagram illustrating the systematic search and screening process. From 451 initial records across four databases, 28 studies met all inclusion criteria after deduplication, title-abstract screening, and full-text assessment.}
 \label{fig:prisma}
 \end{figure*}
 
@@ -255,22 +262,24 @@ Each paper received one of four ratings per domain: \emph{low risk}, where the r
 criterion was clearly met; \emph{high risk}, where a bias-inducing design choice was evident;
 \emph{unclear risk}, where reporting was insufficient; or \emph{not applicable}, reserved for
 benchmark-only studies.
-As detailed in Section~\ref{sec:quadas_results}, Patient Selection was the most discriminatory
-domain (40\% low risk, 30\% high risk, 30\% unclear); the remaining three domains yielded
-predominantly unclear-risk ratings due to insufficient reporting in the included studies,
+As detailed in Section~\ref{sec:quadas_results}, Patient Selection was the most discriminatory domain (39\% low risk, 29\% high risk, 32\% unclear). Across the remaining three domains, Index Test was predominantly high-risk (43\%), whereas Reference Standard (71\% low risk) and Flow and Timing (46\% low risk) were predominantly low-risk; residual unclear-risk proportions (18--29\%) nonetheless reflect incomplete reporting,
 a finding that itself constitutes an important evidence gap.
 
 \subsection{Synthesis Methods}
 
-Given the heterogeneity of architectures, datasets, tasks, and metrics across included studies, quantitative meta-analysis was neither appropriate nor planned. Narrative synthesis followed the Synthesis Without Meta-analysis (SWiM) reporting guideline \cite{campbell2020}, structured around the four research questions. Studies were grouped by architecture family, PEFT adoption, deployment validation status, and explainability approach to enable systematic comparison within and across categories.
+Given the heterogeneity of architectures, datasets, tasks, and metrics across included studies, quantitative meta-analysis was neither appropriate nor planned. Narrative synthesis instead followed the Synthesis Without Meta-analysis (SWiM) reporting guideline \cite{campbell2020} and was organised around the four research questions. Studies were grouped by architecture family, PEFT adoption, deployment validation status, and explainability approach to enable systematic comparison within and across categories.
 
-%% ============================================================
-\section{Preliminaries of Deep Learning}
-%% ============================================================
+\subsection{Preliminaries of Deep Learning and VLM Architectures}
 
-This section provides the mathematical and conceptual foundations necessary for interpreting the systematic review findings. Readers familiar with these topics may proceed to Section~\ref{sec:results}.
+This subsection provides the mathematical and conceptual foundations necessary for interpreting the systematic review findings, situated within the broader trajectory of deep learning for medical image analysis. Readers familiar with these topics may proceed to Section~\ref{sec:results}.
 
-\subsection{Convolutional Neural Networks}
+Before examining the specific literature on oral lesion AI, it is instructive to situate this work within the broader trajectory of deep learning for medical image analysis. The introduction of AlexNet in 2012 \cite{krizhevsky2012} catalysed a wave of CNN applications to medical imaging, with the ImageNet-pretrained transfer learning paradigm becoming standard practice for domains with limited labelled data \cite{tajbakhsh2016}. For oral lesion classification, this translated into studies applying VGG, ResNet \cite{he2016}, and EfficientNet \cite{tan2019} to clinical photography and histopathological slides, achieving competitive performance on curated benchmarks.
+
+Transformers reshaped the landscape of deep learning. Vaswani et al.\ \cite{vaswani2017} introduced self-attention as a replacement for recurrence in natural language processing, and Dosovitskiy et al.\ \cite{dosovitskiy2021} showed that the same mechanism could be applied directly to image patches---a move that overturned years of CNN dominance. The resulting Vision Transformers (ViTs), and Liu et al.'s hierarchical Swin Transformer \cite{liu2021swin}, matched or exceeded convolutional networks on medical imaging benchmarks while producing attention maps that clinicians found more interpretable than gradient-based saliency methods. What followed was equally consequential: Radford et al.\ \cite{radford2021} demonstrated that contrastive pretraining on image--caption pairs could align visual and textual representations in a shared embedding space, giving rise to models capable of zero-shot and few-shot transfer across entirely new imaging domains without task-specific retraining.
+
+The emergence of instruction-tuned VLMs---particularly LLaVA \cite{liu2024llava}, MiniGPT-4, and their medical derivatives---represented the final step in the transition from classification to conversational diagnostics. These models combine a visual encoder (typically a ViT or CLIP vision encoder) with a large language model backbone, connected through a projection layer that maps visual tokens into the language model's embedding space. The resulting architecture supports natural language queries about image content, enabling the VQA paradigm that forms the central focus of the present review.
+
+\subsubsection{Convolutional Neural Networks}
 
 A convolutional neural network processes an input image $\mathbf{x} \in \mathbb{R}^{H \times W \times C}$ through a sequence of learnable convolutional filters. Each convolutional layer applies a set of kernels $\mathbf{K} \in \mathbb{R}^{k \times k \times C_{in} \times C_{out}}$ to produce feature maps, followed by non-linear activation (typically ReLU) and spatial pooling. The forward pass of a single convolutional layer is given by:
 
@@ -280,7 +289,7 @@ A convolutional neural network processes an input image $\mathbf{x} \in \mathbb{
 
 where $\sigma$ denotes the activation function, $\mathbf{a}^{(l-1)}$ is the activation map from the preceding layer, and $b^{(l)}_f$ is the bias for filter $f$. For oral lesion classification, CNN architectures such as EfficientNet \cite{tan2019} and ResNet \cite{he2016} extract hierarchical visual features---edges and textures at shallow layers, semantic structures (lesion boundaries, colour heterogeneity) at deeper layers---that are subsequently fed into a fully connected classification head.
 
-\subsection{Transformer Architecture and Self-Attention}
+\subsubsection{Transformer Architecture and Self-Attention}
 
 The transformer architecture \cite{vaswani2017} replaces sequential convolution with self-attention mechanisms that model pairwise relationships between all positions in a sequence simultaneously. Given an input sequence of tokens $\mathbf{X} \in \mathbb{R}^{N \times d}$, the self-attention operation computes:
 
@@ -290,7 +299,7 @@ The transformer architecture \cite{vaswani2017} replaces sequential convolution 
 
 where $\mathbf{Q} = \mathbf{X}\mathbf{W}^Q$, $\mathbf{K} = \mathbf{X}\mathbf{W}^K$, and $\mathbf{V} = \mathbf{X}\mathbf{W}^V$ denote the query, key, and value projections, and $d_k$ is the key dimensionality that controls the scaling. Vision Transformers (ViT) \cite{dosovitskiy2021} treat the image as a sequence: they divide the input into fixed-size $16 \times 16$-pixel patches, project each patch linearly into a token vector, and pass the resulting sequence through standard transformer blocks. Swin Transformers \cite{liu2021swin} push this further by restricting attention to local shifted windows, which reduces computational cost and naturally produces the hierarchical feature maps that dense prediction tasks---lesion segmentation being a prime example---require.
 
-\subsection{Vision-Language Model Architecture}
+\subsubsection{Vision-Language Model Architecture}
 
 A VLM integrates a visual encoder $f_v$ with a language model $f_l$ through a cross-modal projection layer $f_p$. Given an image $\mathbf{I}$ and a text query $\mathbf{q}$, the VQA forward pass proceeds as:
 
@@ -300,7 +309,7 @@ A VLM integrates a visual encoder $f_v$ with a language model $f_l$ through a cr
 
 where $\mathbf{v}$ denotes the visual feature vector, $\tilde{\mathbf{v}}$ the projected visual tokens, and $\hat{\mathbf{a}}$ the generated answer. In LLaVA-style architectures \cite{liu2024llava}, $f_v$ is a CLIP visual encoder, $f_p$ is a linear projection or MLP, and $f_l$ is an instruction-tuned LLM (e.g., Vicuna, LLaMA). The model is trained end-to-end on instruction-following data that pairs images with natural language question-answer pairs, enabling generalisation to novel clinical queries without task-specific retraining.
 
-\subsection{Parameter-Efficient Fine-Tuning: Low-Rank Adaptation}
+\subsubsection{Parameter-Efficient Fine-Tuning: Low-Rank Adaptation}
 
 Full fine-tuning of VLMs on domain-specific data requires updating all parameters, which is computationally prohibitive for models with billions of parameters. Low-Rank Adaptation (LoRA) \cite{hu2022lora} addresses this by constraining weight updates to a low-rank subspace. For a pretrained weight matrix $\mathbf{W}_0 \in \mathbb{R}^{d \times k}$, LoRA decomposes the update as:
 
@@ -318,7 +327,7 @@ The Parameter Reduction Percentage ($PR$) achieved by any parameter-reduction me
 
 where $P_{\text{original}}$ is the total parameter count and $P_{\text{compressed}}$ is the count of trainable parameters during fine-tuning. Studies in the present corpus report parameter reduction percentages exceeding 99\%, with Bazi et al.\ \cite{dumancic2026} reporting trainable parameters below 0.5\% of total model size.
 
-\subsection{Edge Deployment Constraints}
+\subsubsection{Edge Deployment Constraints}
 
 The feasibility of deploying a model on edge hardware is determined by a latency budget:
 
@@ -326,7 +335,7 @@ The feasibility of deploying a model on edge hardware is determined by a latency
 \resizebox{\columnwidth}{!}{$\displaystyle T_{\text{edge}} = T_{\text{preprocess}} + T_{\text{inference}} + T_{\text{postprocess}} \leq T_{\text{clinical}}$}
 \end{equation}
 
-where $T_{\text{clinical}}$ represents the maximum clinically acceptable response time, typically $\leq 3$ seconds for point-of-care screening applications \cite{chen2022edge}. This budget encompasses image preprocessing (resising, normalisation), model inference, and output formatting---all executing on the target edge device without network dependency. Memory feasibility is governed by:
+where $T_{\text{clinical}}$ represents the maximum clinically acceptable response time, typically $\leq 3$ seconds for point-of-care screening applications \cite{chen2022edge}. This budget encompasses image preprocessing (resizing, normalisation), model inference, and output formatting---all executing on the target edge device without network dependency. Memory feasibility is governed by:
 
 \begin{equation}
 \resizebox{\columnwidth}{!}{$\displaystyle M_{\text{model}} = P_{\text{total}} \times b_{\text{precision}} \leq M_{\text{device}}$}
@@ -334,7 +343,7 @@ where $T_{\text{clinical}}$ represents the maximum clinically acceptable respons
 
 where $P_{\text{total}}$ is the total parameter count, $b_{\text{precision}}$ is the bytes per parameter (2 for FP16, 0.5 for INT4), and $M_{\text{device}}$ is the available device memory. For a typical mid-range Android smartphone with 6 GB RAM, this constrains deployable model size to approximately 3 GB under INT4 quantisation, corresponding to a maximum of approximately 6 billion parameters.
 
-\subsection{Explainability Methods}
+\subsubsection{Explainability Methods}
 
 Post-hoc explainability methods generate explanations for model predictions without modifying the model architecture. Gradient-weighted Class Activation Mapping (Grad-CAM) \cite{selvaraju2017} computes the gradient of the class score with respect to the final convolutional feature map to produce a spatial heatmap:
 
@@ -351,13 +360,13 @@ where $A^k$ is the $k$-th feature map, $y^c$ is the score for class $c$, and $Z$
 
 \subsection{Search Results and Study Selection}
 
-The search and screening process is depicted in Figure~\ref{fig:prisma}. From 451 records identified across four databases (Scopus: 187, Google Scholar: 200, PubMed: 42, arXiv: 22), 98 duplicates were removed, leaving 353 for title-abstract screening. Phase 1 automated scoring excluded 287 records, and Phase 2 full-text review of 66 candidates resulted in 30 included studies. The 36 excluded studies were removed for the following reasons: 15 lacked edge deployment or computational efficiency metrics, 12 employed imaging modalities outside the scope of clinical oral photography (e.g., CT, MRI, or histopathological slides without corresponding clinical images), and 9 were published in languages other than English without available translations. The included corpus spans 2021--2026, with a pronounced recency bias: 24 of 30 studies (80\%) were published in 2024--2026, reflecting the rapid emergence of VLM applications in oral pathology.
+The search and screening process is depicted in Figure~\ref{fig:prisma}. From 451 records identified across four databases (Scopus: 187, Google Scholar: 200, PubMed: 42, arXiv: 22), 98 duplicates were removed, leaving 353 for title-abstract screening. Phase 1 automated scoring excluded 287 records, and Phase 2 full-text review of 66 candidates resulted in 28 included studies. The 38 excluded studies were removed for the following reasons: 15 lacked edge deployment or computational efficiency metrics, 14 employed imaging modalities outside the scope of clinical oral photography (e.g., CT, MRI, panoramic radiography, chest radiography, or histopathological slides without corresponding clinical images), and 9 were published in languages other than English without available translations. The included corpus spans 2021--2026, with a pronounced recency bias: 22 of 28 studies (79\%) were published in 2024--2026, reflecting the rapid emergence of VLM applications in oral pathology.
 
 \subsection{Study Characteristics}
 
-Table~\ref{tab:studies} presents the comprehensive data extraction from the 30 included studies. The three broad architectural families are distributed as follows: VLM/LLM architectures (53\%, n = 16), CNN/transfer learning systems (27\%, n = 8), and hybrid or other deep learning approaches (20\%, n = 6). Geographically, 17 studies (57\%) originate from East Asian institutions (China, Japan, South Korea), 7 (23\%) from European institutions, 4 (13\%) from North American institutions, and 2 (7\%) from other regions. Notably, no study originates from Southeast Asia despite the region's disproportionate oral cancer burden, representing a significant translational gap.
+Table~\ref{tab:studies} presents the comprehensive data extraction from the 28 included studies. The three broad architectural families are distributed as follows: VLM/LLM architectures (54\%, n = 15), CNN/transfer learning systems (29\%, n = 8), and hybrid or other deep learning approaches (18\%, n = 5). Geographically, 15 studies (54\%) originate from East Asian institutions (China, Japan, South Korea), 7 (25\%) from European institutions, 4 (14\%) from North American institutions, and 2 (7\%) from other regions. Notably, only one study (Jubair et al. \cite{jubair2021}, Malaysia) originates from Southeast Asia, representing a significant translational gap.
 
-\noindent\textbf{Dataset overlap and double-counting avoidance.} To guard against inflated performance estimates arising from multiple studies evaluated on the same underlying dataset, a dataset-to-study mapping was constructed during data extraction (see Appendix~A, Table~A1). Key findings: (i) the OUCL dataset is used by three independent studies (Elbatel et al.\ \cite{elbatel2024}; Gao et al.\ \cite{gao2025}; Figueroa et al.\ \cite{figueroa2022}); (ii) the three Zhang et al.\ studies \cite{zhang2025dentalGPT,zhang2025segorg,zhang2025oralgpt} use internally collected datasets from the same institution that may share image acquisition protocols, though each paper reports a distinct dataset with different case counts; (iii) no performance metrics were pooled across studies sharing the same dataset, and all accuracy/AUC figures in this review are reported at the individual study level only. Where dataset identity could not be confirmed from paper text (n\,=\,11 studies reporting ``collected from [institution]'' without dataset identifiers), studies are listed as using institution-specific proprietary datasets. The full dataset-to-study mapping is provided in Appendix~A.
+\noindent\textbf{Dataset overlap and double-counting avoidance.} To guard against inflated performance estimates arising from multiple studies evaluated on the same underlying dataset, a dataset-to-study mapping was constructed during data extraction (see Appendix~A, Table~A.1). Key findings: (i) the OUCL dataset is used by two independent studies (Elbatel et al.\ \cite{elbatel2024}; Figueroa et al.\ \cite{figueroa2022}); (ii) the three Zhang et al.\ studies \cite{zhang2025dentalGPT,zhang2025segorg,zhang2025oralgpt} use internally collected datasets from the same institution that may share image acquisition protocols, though each paper reports a distinct dataset with different case counts; (iii) no performance metrics were pooled across studies sharing the same dataset, and all accuracy/AUC figures in this review are reported at the individual study level only. Where dataset identity could not be confirmed from paper text (n\,=\,11 studies reporting ``collected from [institution]'' without dataset identifiers), studies are listed as using institution-specific proprietary datasets. The full dataset-to-study mapping is provided in Appendix~A.
 
 \noindent\textbf{Task/Output column in Table~\ref{tab:studies}.}
 The standardised \textit{Task\,/\,Output} column distinguishes two fundamentally different
@@ -373,43 +382,44 @@ Readers are directed to the \textit{Task\,/\,Output} column in Table~\ref{tab:st
 and the abbreviations footnote below the table for full coding definitions.
 
 
-\noindent\textbf{Sensitivity analysis summary (peer-reviewed vs.\ preprint).}
-To assess whether inclusion of the seven non-peer-reviewed preprints materially affects the
-review's conclusions, a stratified analysis was conducted.
+\noindent\textbf{Exploratory stratification summary (peer-reviewed vs.\ preprint).}
+An exploratory stratified analysis was conducted to gauge whether provisional
+conclusions differ across publication status strata; this analysis is descriptive
+only and is not intended as a formal statistical robustness test.
 Table~\ref{tab:sensitivity_early} presents the key metrics; the full analysis with an
 additional API-access stratification is in Table~\ref{tab:sensitivity}
 (Section~\ref{sec:limitations}).
 
 \begin{table*}[htbp]
 \centering
-\caption{Sensitivity Analysis: Peer-Reviewed vs.\ Preprint Studies (n\,=\,30)}
+\caption{Exploratory Stratification: Peer-Reviewed vs.\ Preprint Studies (n\,=\,28)}
 \label{tab:sensitivity_early}
 \footnotesize
 \begin{tabular}{l c c c c}
 \hline
 \textbf{Stratum} & \textbf{n} & \textbf{VLM/LLM (\%)} & \textbf{Edge Validated (\%)} & \textbf{Latency Reported (\%)} \\
 \hline
-Peer-reviewed        & 23 & 52\% (n\,=\,12) & 30\% (n\,=\,7) & 4\% (n\,=\,1) \\
+Peer-reviewed        & 21 & 52\% (n\,=\,11) & 33\% (n\,=\,7) & 5\% (n\,=\,1) \\
 Preprint             &  7 & 57\% (n\,=\,4)  & 14\% (n\,=\,1) & 0\% (n\,=\,0) \\
-\textbf{Full corpus} & \textbf{30} & \textbf{53\% (n\,=\,16)} & \textbf{27\% (n\,=\,8)} & \textbf{3\% (n\,=\,1)} \\
+\textbf{Full corpus} & \textbf{28} & \textbf{54\% (n\,=\,15)} & \textbf{29\% (n\,=\,8)} & \textbf{4\% (n\,=\,1)} \\
 \hline
 \end{tabular}
 \vspace{4pt}
 
 \raggedright\footnotesize\textit{Conclusion stability: restricting analysis to peer-reviewed
 studies does not materially alter the principal findings.
-The Architecture-Deployment Paradox holds within the peer-reviewed stratum (30\% edge
-validation vs.\ 27\% full corpus); VLM dominance is consistent (52\% vs.\ 53\%); the
-latency reporting gap persists (4\% vs.\ 3\%).
+The Architecture-Deployment Paradox holds within the peer-reviewed stratum (33\% edge
+validation vs.\ 29\% full corpus); VLM dominance is consistent (52\% vs.\ 54\%); the
+latency reporting gap persists (5\% vs.\ 4\%).
 Preprints contribute architecturally novel 2025--2026 VLM systems whose exclusion would
 leave the VLM landscape undercharacterised.}
 \end{table*}
 
 \begin{table*}[htbp]
-\caption{Summary of Included Studies (n = 30), Part~1 (Studies 1--15)} \label{tab:studies}
+\caption{Summary of Included Studies (n = 28), Part~1 (Studies 1--13)} \label{tab:studies}
 \centering
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{c p{2.2cm} c p{2.2cm} p{1.5cm} p{1.5cm} p{1.4cm} p{1.6cm} c}
+\begin{tabular}{c L{2.1cm} c L{2.4cm} L{1.8cm} L{1.5cm} L{1.7cm} L{1.5cm} c}
 \toprule
 \textbf{\#} & \textbf{Study} & \textbf{Year} & \textbf{Architecture} & \textbf{PEFT} & \textbf{Key Metric} & \textbf{XAI} & \textbf{Task / Output} & \textbf{Edge} \\
 \midrule
@@ -421,41 +431,39 @@ leave the VLM landscape undercharacterised.}
 6 & Chilet-Martos et al.\ \cite{ramit2026} & 2025 & CNN + XAI & --- & --- & Grad-CAM & Classif / Diag & \cmark \\
 7 & Hassanein et al.\ \cite{hassanein2026} & 2025 & Gemini Pro 2.5 & CoT Prompt & Top-3 Acc 82\% & NL explanation & VQA / Descr & \xmark \\
 8 & Sukhanova et al.\ \cite{sukhanova2026} & 2026 & VLM/VQA & LoRA & --- & NL explanation & VQA / Descr & Partial \\
-9 & Sundar et al.\ \cite{ms2026} & 2026 & Classical ML + XAI & --- & --- & SHAP/LIME & Classif / Diag & \cmark \\
+9 & Sundar et al.\ \cite{ms2026} & 2026 & Classical ML + XAI & --- & --- & SHAP/\allowbreak LIME & Classif / Diag & \cmark \\
 10 & Zhang et al.\ \cite{zhang2025dentalGPT} & 2025 & DentalGPT & LoRA & --- & CoT & VQA / Descr & \xmark \\
 11 & Liu et al.\ \cite{liu2025dental} & 2025 & DentVLM & LoRA & --- & Attention & VQA / Descr & \xmark \\
 12 & Cimino et al.\ \cite{cimino2025} & 2025 & Hybrid DL + CBR & --- & --- & CBR retrieval & Classif / Diag & \cmark \\
 13 & Nayak et al.\ \cite{nayak2026moe} & 2026 & Context-Guided MoE & Zero-shot MLLM & Acc 91.2\% & CoT & VQA / Diag & \cmark \\
-14 & Gao et al.\ \cite{gao2025} & 2025 & ViT/Swin Transformer & --- & --- & Attention & Classif / Diag & \xmark \\
-15 & Jang et al.\ \cite{jang2026} & 2026 & VLM pipeline & LoRA & --- & NL explanation & VQA / Descr & \xmark \\
 \bottomrule
 \end{tabular}%
 }% end resizebox
 \end{table*}
 
 \begin{table*}[htbp]
-\caption*{Table~\ref{tab:studies} continued -- Part~2 (Studies 16--30)}
+\caption*{Table~\ref{tab:studies} continued -- Part~2 (Studies 14--28)}
 \centering
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{c p{2.2cm} c p{2.2cm} p{1.5cm} p{1.5cm} p{1.4cm} p{1.6cm} c}
+\begin{tabular}{c L{2.1cm} c L{2.4cm} L{1.8cm} L{1.5cm} L{1.7cm} L{1.5cm} c}
 \toprule
 \textbf{\#} & \textbf{Study} & \textbf{Year} & \textbf{Architecture} & \textbf{PEFT} & \textbf{Key Metric} & \textbf{XAI} & \textbf{Task / Output} & \textbf{Edge} \\
 \midrule
-16 & Zhan et al.\ \cite{ayadi2025} & 2025 & GPT-4 & --- (API) & --- & NL explanation & VQA / Descr & \xmark \\
-17 & Hao et al.\ \cite{hao2025} & 2025 & OralGPT-Omni & LoRA & --- & CoT & VQA / Descr & \xmark \\
-18 & Zhang et al.\ \cite{zhang2025segorg} & 2025 & SegORG (SegFormer + Qwen2.5) & Visual Mapper & BLEU-4 0.291 & --- & Report / Report & \xmark \\
-19 & Liu et al.\ \cite{liu2024peft} & 2024 & PEFT for Medical VQA & LoRA/Adapter & --- & --- & VQA / Descr & \xmark \\
-20 & Kouketsu et al.\ \cite{kouketsu2024} & 2024 & SSD Object Detection & Transfer Learning & Sen 93.9\% & --- & Detect / Diag & \cmark \\
-21 & Rabinovici-Cohen et al.\ \cite{rabinovici2024} & 2024 & CNN Ensemble + TL & Transfer Learning & AUC 0.96 & Grad-CAM & Classif / Diag & \cmark \\
-22 & Elbatel et al.\ \cite{elbatel2024} & 2024 & FD-SOS open-set & --- & --- & --- & Classif / Diag & \xmark \\
-23 & Zhang et al.\ \cite{zhang2025oralgpt} & 2025 & OralGPT (2-Stage VLM) & Visual Augmentation & Acc 87.5\% & NL explanation & VQA / Descr & \xmark \\
-24 & Parola et al.\ \cite{parola2024} & 2024 & IDL + CBR & --- & --- & CBR retrieval & Classif / Diag & \cmark \\
-25 & Li et al.\ \cite{li2025ommt} & 2025 & OMMT-PredNet & Multi-task Learning & AUC 0.959 & --- & Classif / Diag & \xmark \\
-26 & Adeoye et al.\ \cite{adeoye2023} & 2023 & Ensemble + SHAP & --- & --- & SHAP & Classif / Diag & Partial \\
-27 & Figueroa et al.\ \cite{figueroa2022} & 2022 & CNN + Attention & --- & --- & Attention maps & Classif / Diag & \xmark \\
-28 & Alabi et al.\ \cite{alabi2022} & 2022 & ML usability + XAI & --- & --- & SHAP/LIME & Classif / Diag & \cmark \\
-29 & Ferrer-S\'{a}nchez et al.\ \cite{ferrer2022} & 2022 & CNN leukoplakia dysplasia risk & --- & --- & LIME & Classif / Diag & Partial \\
-30 & Jubair et al.\ \cite{jubair2021} & 2021 & EfficientNet lightweight & Transfer Learning & --- & --- & Classif / Diag & \cmark \\
+14 & Zhan et al.\ \cite{ayadi2025} & 2025 & GPT-4 & --- (API) & --- & NL explanation & VQA / Descr & \xmark \\
+15 & Hao et al.\ \cite{hao2025} & 2025 & OralGPT-Omni & LoRA & --- & CoT & VQA / Descr & \xmark \\
+16 & Zhang et al.\ \cite{zhang2025segorg} & 2025 & SegORG (SegFormer + Qwen2.5) & Visual Mapper & BLEU-4 0.291 & --- & Report / Report & \xmark \\
+17 & Liu et al.\ \cite{liu2024peft} & 2024 & PEFT for Medical VQA & LoRA/\allowbreak Adapter & --- & --- & VQA / Descr & \xmark \\
+18 & Kouketsu et al.\ \cite{kouketsu2024} & 2024 & SSD Object Detection & Transfer Learning & Sen 93.9\% & --- & Detect / Diag & \cmark \\
+19 & Rabinovici-Cohen et al.\ \cite{rabinovici2024} & 2024 & CNN Ensemble + TL & Transfer Learning & AUC 0.96 & Grad-CAM & Classif / Diag & \cmark \\
+20 & Elbatel et al.\ \cite{elbatel2024} & 2024 & FD-SOS open-set & --- & --- & --- & Classif / Diag & \xmark \\
+21 & Zhang et al.\ \cite{zhang2025oralgpt} & 2025 & OralGPT (2-Stage VLM) & Visual Augmentation & Acc 87.5\% & NL explanation & VQA / Descr & \xmark \\
+22 & Parola et al.\ \cite{parola2024} & 2024 & IDL + CBR & --- & --- & CBR retrieval & Classif / Diag & \cmark \\
+23 & Li et al.\ \cite{li2025ommt} & 2025 & OMMT-PredNet & Multi-task Learning & AUC 0.959 & --- & Classif / Diag & \xmark \\
+24 & Adeoye et al.\ \cite{adeoye2023} & 2023 & Ensemble + SHAP & --- & --- & SHAP & Classif / Diag & Partial \\
+25 & Figueroa et al.\ \cite{figueroa2022} & 2022 & CNN + Attention & --- & --- & Attention maps & Classif / Diag & \xmark \\
+26 & Alabi et al.\ \cite{alabi2022} & 2022 & ML usability + XAI & --- & --- & SHAP/\allowbreak LIME & Classif / Diag & \cmark \\
+27 & Ferrer-S\'{a}nchez et al.\ \cite{ferrer2022} & 2022 & CNN leukoplakia dysplasia risk & --- & --- & LIME & Classif / Diag & Partial \\
+28 & Jubair et al.\ \cite{jubair2021} & 2021 & EfficientNet lightweight & Transfer Learning & --- & --- & Classif / Diag & \cmark \\
 \bottomrule
 \end{tabular}%
 }% end resizebox
@@ -467,34 +475,50 @@ leave the VLM landscape undercharacterised.}
 
 \subsection{Architectural Evolution: From CNNs to Vision-Language Models (RQ1)}
 
-Figure~\ref{fig:taxonomy} presents the architecture taxonomy derived from the 30 included studies. The VLM/LLM category dominates the recent literature and exhibits considerable internal diversity. At one extreme, studies such as Hosokawa et al.\ \cite{hosokawa2026} and Hassanein et al.\ \cite{hassanein2026} employ proprietary multimodal foundation models via cloud APIs, achieving conversational diagnostic capability at the cost of complete dependence on external infrastructure. Hassanein et al.\ evaluate Gemini Pro 2.5 against expert benchmarks, demonstrating that while clinicians achieved 61\% Top-1 accuracy, the multimodal LLM reached 82\% Top-3 accuracy using Chain-of-Thought prompting for oral lesion classification. At the other extreme, studies such as Bazi et al.\ \cite{dumancic2026} and Liu et al.\ \cite{liu2025dental} fine-tune open-source VLMs using LoRA adaptors, enabling potential local deployment while retaining visual-linguistic reasoning capacity.
+Figure~\ref{fig:taxonomy} presents the architecture taxonomy derived from the 28 included studies. The VLM/LLM category dominates the recent literature and exhibits considerable internal diversity. At one extreme, studies such as Hosokawa et al.\ \cite{hosokawa2026} and Hassanein et al.\ \cite{hassanein2026} employ proprietary multimodal foundation models via cloud APIs, achieving conversational diagnostic capability at the cost of complete dependence on external infrastructure. Hassanein et al.\ evaluate Gemini Pro 2.5 against expert benchmarks, demonstrating that while clinicians achieved 61\% Top-1 accuracy, the multimodal LLM reached 82\% Top-3 accuracy using Chain-of-Thought prompting for oral lesion classification. At the other extreme, studies such as Bazi et al.\ \cite{dumancic2026} and Liu et al.\ \cite{liu2025dental} fine-tune open-source VLMs using LoRA adaptors, enabling potential local deployment while retaining visual-linguistic reasoning capacity.
 
 \begin{figure*}[htbp]
 \centering
-\includegraphics[width=0.9\textwidth]{ai_oral_lesion_taxonomy_diagram.png}
-\caption{Architecture taxonomy of the 30 included studies. Three families emerge: VLM/LLM architectures (50\%, n=15), CNN/transfer-learning systems (30\%, n=9), and hybrid/other deep-learning approaches (20\%, n=6). The figure illustrates the transition from classification-only pipelines to conversational diagnostic architectures.}
+\IfFileExists{figures/ai_oral_lesion_taxonomy_diagram.png}{%
+\includegraphics[width=0.9\textwidth]{ai_oral_lesion_taxonomy_diagram.png}%
+}{%
+\fbox{\parbox{0.9\textwidth}{Figure file missing: ai\_oral\_lesion\_taxonomy\_diagram.png}}%
+}
+\caption{Architecture taxonomy of the included studies. The corpus clusters into three broad families---VLM/LLM architectures, CNN/transfer-learning systems, and hybrid deep-learning approaches---illustrating the transition from classification-only pipelines toward conversational diagnostic architectures.}
 \label{fig:taxonomy}
 \end{figure*}
 
-The VLM category exhibits significant diversity in deployment strategy. Zhang et al.\ \cite{zhang2025segorg} introduce SegORG, employing a SegFormer-based segmentation module coupled with Qwen2.5-7B via a lightweight visual mapper (90.4M trainable parameters) for automated report generation of oral potentially malignant disorders, achieving BLEU-4 of 0.291 and clinical diagnostic F1 of 0.695 on white-light clinical photographs. Similarly, Zhang et al.\ \cite{zhang2025oralgpt} propose OralGPT---a two-stage VLM architecture employing similarity-guided augmentation for visual representation learning followed by language generation for clinical descriptions of oral mucosal diseases including leukoplakia and oral lichen planus. Hao et al.\ \cite{hao2025} introduce OralGPT-Omni, employing LoRA-based fine-tuning of a multimodal foundation model, while Zhang et al.\ \cite{zhang2025dentalGPT} separately develop DentalGPT---each representing distinct approaches within the GPT-adapted paradigm. The multimodal LLM approach is further advanced by Nayak et al.\ \cite{nayak2026moe}, who demonstrate a Context-Guided Mixture-of-Experts framework with zero-shot and few-shot lesion detection in smartphone-acquired buccal mucosa photographs without requiring large annotated datasets. Zhan et al.\ \cite{ayadi2025} complement this with GPT-4 based structured reporting for oral mucosal disease interpretation, achieving systematic clinical documentation through prompt engineering.
+The VLM category exhibits significant diversity in deployment strategy. Zhang et al.\ \cite{zhang2025segorg} introduce SegORG, employing a SegFormer-based segmentation module coupled with Qwen2.5-7B via a lightweight visual mapper (90.4M trainable parameters) for automated report generation of oral potentially malignant disorders, achieving BLEU-4 of 0.291 and clinical diagnostic F1 of 0.695 on white-light clinical photographs. Similarly, Zhang et al.\ \cite{zhang2025oralgpt} propose OralGPT---a two-stage VLM architecture employing similarity-guided augmentation for visual representation learning followed by language generation for clinical descriptions of oral mucosal diseases including leukoplakia and oral lichen planus. Hao et al.\ \cite{hao2025} introduce OralGPT-Omni, employing LoRA-based fine-tuning of a multimodal foundation model, while Zhang et al.\ \cite{zhang2025dentalGPT} separately develop DentalGPT---each representing distinct approaches within the GPT-adapted paradigm. The multimodal LLM approach is further advanced by Nayak et al.\ \cite{nayak2026moe}, who demonstrate a Context-Guided Mixture-of-Experts framework with zero-shot and few-shot lesion detection in smartphone-acquired buccal mucosa photographs without requiring large annotated datasets. Zhan et al.\ \cite{ayadi2025} complement this with GPT-4 based structured reporting for oral mucosal disease interpretation, achieving systematic clinical documentation through prompt engineering. Figures~\ref{fig:segorg_arch}, \ref{fig:oralgpt_arch}, and \ref{fig:moe_arch} illustrate the SegORG, OralGPT, and Context-Guided Mixture-of-Experts architectures, respectively.
 
 \begin{figure*}[htbp]
 \centering
-\includegraphics[width=\dimexpr\textwidth+1.5cm\relax]{segorg_arch.png}
+\IfFileExists{figures/segorg_arch.png}{%
+\includegraphics[width=\textwidth]{segorg_arch.png}%
+}{%
+\fbox{\parbox{\dimexpr\textwidth+1.5cm\relax}{Figure file missing: segorg\_arch.png}}%
+}
 \caption{Architecture of SegORG (Zhang et al., 2025). The system adopts a segmentation-first strategy: SegFormer produces pixel-level lesion masks that isolate regions of interest, after which a visual encoder extracts both global scene embeddings and local lesion embeddings. A lightweight visual mapper projects these dual-scale representations into the token space of Qwen2.5-7B, which generates structured clinical reports. With only 90.4M trainable parameters, SegORG demonstrates that targeted segmentation guidance enables a compact LLM to outperform general-purpose multimodal models on OPMD report generation.}
 \label{fig:segorg_arch}
 \end{figure*}
 
 \begin{figure*}[htbp]
 \centering
-\includegraphics[width=\textwidth]{oralgpt_arch.png}
+\IfFileExists{figures/oralgpt_arch.png}{%
+\includegraphics[width=\textwidth]{oralgpt_arch.png}%
+}{%
+\fbox{\parbox{\textwidth}{Figure file missing: oralgpt\_arch.png}}%
+}
 \caption{Two-stage training pipeline of OralGPT (Zhang et al., 2025). Stage 1 (Classification Training) aligns visual features from a frozen vision encoder with text embeddings through a trainable aligner, supervised by binary disease classification labels. Stage 2 (Caption Training) inherits Stage 1 weights and fine-tunes the language decoder to produce detailed clinical descriptions from captioning prompts. This progressive curriculum enables the model to acquire disease-discriminative visual representations before learning free-text generation.}
 \label{fig:oralgpt_arch}
 \end{figure*}
 
 \begin{figure*}[htbp]
 \centering
-\includegraphics[width=\dimexpr\textwidth+2cm\relax]{moe_arch.png}
+\IfFileExists{figures/moe_arch.png}{%
+\includegraphics[width=\textwidth]{moe_arch.png}%
+}{%
+\fbox{\parbox{\dimexpr\textwidth+2cm\relax}{Figure file missing: moe\_arch.png}}%
+}
 \caption{Context-Guided Mixture-of-Experts architecture (Nayak et al., 2026). Multiple expert modules independently retrieve contextually relevant cases from a reference corpus using distinct similarity metrics (colour, texture, shape). A specialist MLLM then synthesises all expert recommendations through chain-of-thought reasoning to emit a consensus diagnosis---emulating the multi-clinician consultation workflow without requiring task-specific training.}
 \label{fig:moe_arch}
 \end{figure*}
@@ -510,7 +534,7 @@ The CNN-based studies, while representing a smaller proportion of the included c
 \footnotesize
 \renewcommand{\arraystretch}{1.3}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{p{3.0cm} l p{3.0cm} p{2.2cm} p{1.4cm} p{1.3cm} p{3.8cm}}
+\begin{tabular}{L{3.0cm} l L{3.0cm} L{2.2cm} L{1.4cm} L{1.6cm} L{3.6cm}}
 \toprule
 \textbf{Study} & \textbf{Family} & \textbf{Model} & \textbf{Task} & \textbf{Metric} & \textbf{Value} & \textbf{Notes} \\
 \midrule
@@ -531,9 +555,9 @@ Zhang (SegORG) et al.\ \cite{zhang2025segorg} & VLM  & SegFormer + Qwen2.5-7B   
 \noindent\begin{minipage}{\linewidth}\raggedright\footnotesize\textit{Key observation: no study provides a controlled head-to-head comparison of VLM-based VQA against a CNN classifier on the same dataset and task. The Hassanein et al.\ comparison (model Top-3 82\% vs.\ clinician Top-1 61\%) is the closest available reference point but uses different @k values and a non-neural baseline. This cross-architecture comparability gap is a priority for future benchmark design.}\end{minipage}
 \end{table*}
 
-\subsection{Parameter-Efficient Fine-Tuning Adoption (RQ2)}\label{sec:peft_results}
+\subsection{PEFT Adoption (RQ2)}\label{sec:peft_results}
 
-Parameter-efficient fine-tuning has achieved near-universal adoption among VLM-based studies, with 47\% of all included studies (n\,=\,14 of 30) employing LoRA or QLoRA-based PEFT. Table~\ref{tab:peft} summarises the PEFT methods employed across the corpus, their rank configurations, and reported parameter reduction percentages.
+Parameter-efficient fine-tuning has achieved near-universal adoption among VLM-based studies, with 46\% of all included studies (n\,=\,13 of 28) employing LoRA or QLoRA-based PEFT. Table~\ref{tab:peft} summarises the PEFT methods employed across the corpus, their rank configurations, and reported parameter reduction percentages.
 
 \begin{table*}[htbp]
 \centering
@@ -542,38 +566,32 @@ Parameter-efficient fine-tuning has achieved near-universal adoption among VLM-b
 \footnotesize
 \renewcommand{\arraystretch}{1.3}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{p{3.5cm} c c p{5cm}}
+\begin{tabular}{L{3.5cm} c c L{5cm}}
 \toprule
 \textbf{PEFT Method} & \textbf{Studies (n)} & \textbf{Typical Rank/Config} & \textbf{Representative Studies} \\
 \midrule
-LoRA & 12 & $r = 4$--$64$ & Zhang et al.\ \cite{zhang2025segorg}, Liu et al.\ \cite{liu2024peft}, Bazi et al.\ \cite{dumancic2026} \\
+LoRA & 11 & $r = 4$--$64$ & Zhang et al.\ \cite{zhang2025segorg}, Liu et al.\ \cite{liu2024peft}, Bazi et al.\ \cite{dumancic2026} \\
 QLoRA & 2 & 4-bit NF4 & Hao et al.\ \cite{hao2025}, Liu et al.\ \cite{liu2025dental} \\
 Transfer learning only & 3 & ImageNet pretrained & Jubair et al.\ \cite{jubair2021}, Kouketsu et al.\ \cite{kouketsu2024}, Rabinovici-Cohen et al.\ \cite{rabinovici2024} \\
 API/Zero-shot (no FT) & 2 & --- & Hosokawa et al.\ \cite{hosokawa2026}, Hassanein et al.\ \cite{hassanein2026} \\
-No PEFT & 11 & --- & Figueroa et al.\ \cite{figueroa2022}, Ferrer-S\'{a}nchez et al.\ \cite{ferrer2022}, others \\
+No PEFT & 10 & --- & Figueroa et al.\ \cite{figueroa2022}, Ferrer-S\'{a}nchez et al.\ \cite{ferrer2022}, others \\
 \bottomrule
 \end{tabular}%
 }% end resizebox
 \end{table*}
 
-To enable systematic comparison across studies employing different adaptation strategies, a normalised efficiency metric is proposed:
+Direct cross-study comparison of PEFT efficiency is limited by heterogeneous reporting: studies report rank configurations, trainable parameter counts, and parameter reduction percentages (Table~\ref{tab:peft}) but use inconsistent baseline denominators that preclude formal meta-analytic pooling. Reported parameter reduction fractions for LoRA-adapted VLMs typically fall below 1\% of total model parameters, with CNN transfer learning (full head retraining) yielding larger effective training footprints relative to total parameter count. A critical distinction frequently elided in the literature must be emphasised: parameter reduction during training does not equal parameter reduction at inference. The full model weights must still be loaded for forward passes unless additional techniques (quantisation, pruning, distillation) are applied.
 
-\begin{equation}
-\eta = \frac{\Delta\text{Accuracy}}{\Delta\text{Parameters}}
-\end{equation}
-
-where $\Delta\text{Accuracy}$ represents the performance gain over baseline (zero-shot or random initialisation), expressed in percentage points (e.g., a gain from 65\% to 70\% yields $\Delta\text{Accuracy} = 5$), and $\Delta\text{Parameters}$ represents the proportion of total parameters updated, expressed as a decimal fraction (e.g., updating 1\% of parameters yields $\Delta\text{Parameters} = 0.01$). Across the corpus, LoRA-adapted VLMs consistently achieve $\eta > 20$, while full fine-tuning of CNNs typically yields $\eta < 5$, confirming the parameter efficiency advantage of the PEFT paradigm. However, a critical distinction frequently elided in the literature must be emphasised: parameter reduction during training does not equal parameter reduction at inference. The full model weights must still be loaded for forward passes unless additional techniques (quantisation, pruning, distillation) are applied.
-
-\noindent\textbf{Cross-dataset generalisation (RQ2 trade-off analysis).} A defining limitation of the PEFT literature on oral lesion AI is the \textit{complete absence of cross-dataset or cross-institutional generalisation evaluation}. Not a single included study tests its fine-tuned model on an external dataset from a different institution, country, or imaging protocol. This absence is itself the central finding for the generalisation dimension of RQ2. Table~\ref{tab:generalisation} characterises the geographic and provenance diversity of datasets across the 30 included studies and documents the performance range observed across studies targeting comparable lesion types. Variation in reported accuracy (88.6\%--94.0\% for OPMD/OSCC classification) is attributable in part to genuine generalisation differences, but cannot be formally distinguished from dataset difficulty, cohort enrichment, and metric heterogeneity using available evidence.
+\noindent\textbf{Cross-dataset generalisation (RQ2 trade-off analysis).} A defining limitation of the PEFT literature on oral lesion AI is the \textit{complete absence of cross-dataset or cross-institutional generalisation evaluation}. Not a single included study tests its fine-tuned model on an external dataset from a different institution, country, or imaging protocol. This absence is itself the central finding for the generalisation dimension of RQ2. Table~\ref{tab:generalisation} characterises the geographic and provenance diversity of datasets across the 28 included studies and documents the performance range observed across studies targeting comparable lesion types. Variation in reported accuracy (88.6\%--94.0\% for OPMD/OSCC classification) is attributable in part to genuine generalisation differences, but cannot be formally distinguished from dataset difficulty, cohort enrichment, and metric heterogeneity using available evidence.
 
 \begin{table*}[htbp]
 \centering
-\caption{Dataset Provenance and Observed Performance Variation Across the 30 Included Studies (RQ2: Cross-Dataset Generalisation Proxy). No study in the corpus conducts formal cross-institutional or cross-national external validation; performance variation within the same target condition across studies from different institutions serves as a proxy for generalisation capacity. \textbf{NR} = not reported; \textbf{Propr.} = proprietary institution-specific dataset.}
+\caption{Dataset Provenance and Observed Performance Variation Across the 28 Included Studies (RQ2: Cross-Dataset Generalisation Proxy). No study in the corpus conducts formal cross-institutional or cross-national external validation; performance variation within the same target condition across studies from different institutions serves as a proxy for generalisation capacity. \textbf{NR} = not reported; \textbf{Propr.} = proprietary institution-specific dataset.}
 \label{tab:generalisation}
 \footnotesize
 \renewcommand{\arraystretch}{1.3}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{l c p{2.6cm} p{1.8cm} p{2.2cm} l}
+\begin{tabular}{L{2.2cm} c L{2.6cm} L{1.8cm} L{2.2cm} L{2.2cm}}
 \toprule
 \textbf{Study} & \textbf{Country} & \textbf{Dataset} & \textbf{Target Condition} & \textbf{Model Family} & \textbf{Reported Metric} \\
 \midrule
@@ -587,17 +605,16 @@ Adeoye et al.\ \cite{adeoye2023}              & Nigeria   & Adeoye clinical    &
 Figueroa et al.\ \cite{figueroa2022}          & Brazil    & OUCL               & Oral ulcer & CNN (ResNet)            & NR \\
 Ferrer-S\'{a}nchez et al.\ \cite{ferrer2022} & Spain     & FOP-UB leukoplakia & OL        & CNN (VGG)               & NR \\
 Li et al.\ \cite{li2025ommt}                  & China     & Propr. (649 pts)   & OL malignant transf. & Hybrid CNN+EHR & AUC 0.959 \\
-Gao et al.\ \cite{gao2025}                    & China     & OUCL               & Oral ulcer & Hybrid (CNN+Trans.)     & NR \\
 Nayak et al.\ \cite{nayak2026moe}             & USA       & Propr.             & Oral lesion & VLM (MoE)             & Acc 91.2\% \\
 Zhang (OralGPT) et al.\ \cite{zhang2025oralgpt}& China   & Propr.             & Oral mucosal & VLM (OralGPT)         & Acc 87.5\% \\
 Hassanein et al.\ \cite{hassanein2026}        & USA       & Propr.             & Oral lesion & VLM (Gemini Pro 2.5)  & Top-3 Acc 82\% \\
 \midrule
-\multicolumn{6}{p{16cm}}{\textit{Remaining 16 studies: institution-specific proprietary datasets with no cross-study geographic overlap.}} \\
+\multicolumn{6}{p{16cm}}{\textit{Remaining 15 studies: institution-specific proprietary datasets with no cross-study geographic overlap.}} \\
 \bottomrule
 \end{tabular}%
 }% end resizebox
 \par\smallskip
-\noindent\begin{minipage}{\linewidth}\raggedright\footnotesize\textit{Generalisation finding: 0 of 30 studies (0\%) report cross-institutional, cross-country, or external-dataset validation. All evaluations are performed on internal held-out test sets from the same collection protocol as the training set. The observed accuracy range (82\%--94\% for classification tasks) conflates true generalisation capacity with dataset-specific difficulty and cohort enrichment. The absence of any external validation study is the central generalisation gap in this corpus and represents a critical barrier to clinical deployment.}\end{minipage}
+\noindent\begin{minipage}{\linewidth}\raggedright\footnotesize\textit{Generalisation finding: 0 of 28 studies (0\%) report cross-institutional, cross-country, or external-dataset validation. All evaluations are performed on internal held-out test sets from the same collection protocol as the training set. The observed accuracy range (82\%--94\% for classification tasks) conflates true generalisation capacity with dataset-specific difficulty and cohort enrichment. The absence of any external validation study is the central generalisation gap in this corpus and represents a critical barrier to clinical deployment.}\end{minipage}
 \end{table*}
 
 \subsection{Edge Deployment Feasibility (RQ3)}
@@ -606,20 +623,24 @@ Figure~\ref{fig:deployment_gap} visualises the central finding of this research 
 
 \begin{figure*}[htbp]
 \centering
-\includegraphics[width=0.85\textwidth]{deployment_feasibility_gap.png}
-\caption{The deployment feasibility gap. Of 30 included studies, 14 (47\%) employ parameter-efficient fine-tuning (PEFT), yet only 8 (27\%) validate deployment on resource-constrained hardware. This gap constitutes the Architecture-Deployment Paradox.}
+\IfFileExists{figures/deployment_feasibility_gap.png}{%
+\includegraphics[width=0.85\textwidth]{deployment_feasibility_gap.png}%
+}{%
+\fbox{\parbox{0.85\textwidth}{Figure file missing: deployment\_feasibility\_gap.png}}%
+}
+\caption{Deployment feasibility gap in the included literature. Of 28 included studies, 13 (46\%) employ parameter-efficient fine-tuning (PEFT), yet only 8 (29\%) report any deployment-related evidence and only 1 study reports end-to-end latency on target hardware.}
 \label{fig:deployment_gap}
 \end{figure*}
 
-Of the 30 included studies, 14 (47\%) employ some form of PEFT (LoRA or QLoRA), yet only 8 (27\%) demonstrate or validate deployment on resource-constrained hardware. Table~\ref{tab:edgedeploy} presents a standardised extraction of device-specific deployment evidence for these eight studies, structured around the hardware processor type, memory footprint, quantisation level, reported latency, and deployment modality. Where original papers did not report specific fields, entries are marked NR (not reported); no values have been inferred or estimated.
+Of the 28 included studies, 13 (46\%) employ some form of PEFT (LoRA or QLoRA), yet only 8 (29\%) report any deployment-related evidence. Table~\ref{tab:edgedeploy} presents a standardised extraction of that evidence, structured around the hardware processor type, memory footprint, quantisation level, reported latency, and deployment modality. Where original papers did not report specific fields, entries are marked NR (not reported); no values have been inferred or estimated.
 
 \begin{table*}[htbp]
 \centering
-\caption{Standardised Edge Deployment Benchmark (Studies with Real-Device or Deployment-Compatible Evidence, n\,=\,8)}
+\caption{Standardised Deployment Evidence Extraction (Studies Reporting Any Deployment-Relevant Evidence, n\,=\,8)}
 \label{tab:edgedeploy}
 \footnotesize
 \renewcommand{\arraystretch}{1.35}
-\begin{tabular}{p{2.4cm} p{2.2cm} p{1.3cm} p{1.1cm} p{1.3cm} p{2.0cm} p{1.8cm}}
+\begin{tabular}{L{2.4cm} L{2.2cm} L{1.3cm} L{1.1cm} L{1.3cm} L{2.0cm} L{1.8cm}}
 \toprule
 \textbf{Study} & \textbf{Architecture} & \textbf{Params} & \textbf{Quant.} & \textbf{Latency} & \textbf{Target HW} & \textbf{Deploy Type} \\
 \midrule
@@ -635,43 +656,43 @@ Cimino et al.\ \cite{cimino2025} & Hybrid DL+CBR & NR & NR & NR & Unspecified & 
 \end{tabular}
 
 \smallskip
-\noindent\footnotesize\textit{NR = Not Reported in original publication. Params = total model parameters. Quant. = quantisation level applied at inference. Latency = end-to-end inference time per image as reported by authors. Deploy Type: Real-device = inference benchmarked on physical mobile/embedded hardware; Partial = edge-compatible architecture without hardware benchmarks; Cloud/server = inference on GPU server or cloud API only. Peak memory, power consumption, and NPU/GPU-specific metrics were not reported by any included study and therefore cannot be extracted; this is identified as a critical reporting gap (see Section~\ref{sec:limitations}).}
+\noindent\footnotesize\textit{NR = Not Reported in original publication. Params = total model parameters. Quant. = quantisation level applied at inference. Latency = end-to-end inference time per image as reported by authors. Deploy Type: Real-device = inference benchmarked on physical mobile/embedded hardware; Partial = deployment-compatible or device-facing claim without hardware benchmarks; Cloud/server = inference on GPU server or cloud API only. Peak memory, power consumption, and NPU/GPU-specific metrics were not reported by any included study and therefore cannot be extracted; this is identified as a critical reporting gap (see Section~\ref{sec:limitations}).}
 \normalsize
 \end{table*}
 
-\noindent\textbf{Critical evidence gap: latency data from only 1 of 30 studies.} The most consequential finding from Table~\ref{tab:edgedeploy} is the near-total absence of deployment evidence. \textbf{Only 1 of 30 studies (3\%) reports end-to-end inference latency} (Jubair et al.\ \cite{jubair2021}: 0.5--1.0\,s on smartphone CPU). No study reports peak RAM consumption during inference, power draw, thermal behaviour under sustained load, or NPU-specific benchmarks. None distinguishes CPU versus GPU versus NPU execution paths. This is not a gap in the review's analysis---it is a gap in the underlying literature: the evidence base for deployment feasibility claims in oral lesion AI is, at present, a single data point. \textbf{Consequently, the ``edge-deployable'' characterisation applied to 8 of 30 studies in this review should be interpreted strictly as an evidence gap rather than a validated deployment claim.} The 7 studies classified as ``Partial'' meet size-based heuristic thresholds ($<$100\,MB or $<$10M parameters) but have not demonstrated inference on physical hardware; the 1 study with real-device validation (Jubair et al.) provides the sole empirical latency anchor for the entire corpus. The field lacks a shared benchmarking protocol analogous to the MLPerf standard \cite{mlperf2020}. Until per-study hardware benchmarks are reported, deployment feasibility conclusions in this domain remain evidence-limited and should not be used as a basis for clinical deployment decisions without independent validation.
+\noindent\textbf{Critical evidence gap: latency data from only 1 of 28 studies.} The most consequential finding from Table~\ref{tab:edgedeploy} is the near-total absence of rigorous deployment evidence. \textbf{Only 1 of 28 studies (4\%) reports end-to-end inference latency} (Jubair et al.\ \cite{jubair2021}: 0.5--1.0\,s on smartphone CPU). No study reports peak RAM consumption during inference, power draw, thermal behaviour under sustained load, or NPU-specific benchmarks. None distinguishes CPU versus GPU versus NPU execution paths. This is not a gap in the review's analysis---it is a gap in the underlying literature: the evidence base for deployment feasibility claims in oral lesion AI is, at present, a single data point. \textbf{Accordingly, the deployment-related evidence reported by 8 of 28 studies should be interpreted cautiously rather than as validated proof of edge readiness.} Several papers describe partial, device-facing, or size-based compatibility claims without physical hardware benchmarking, while one entry reports only server-side deployment. The field lacks a shared benchmarking protocol analogous to the MLPerf standard \cite{mlperf2020}. Until per-study hardware benchmarks are reported, deployment feasibility conclusions in this domain remain evidence-limited and should not be used as a basis for clinical deployment decisions without independent validation.
 
-Among the eight studies demonstrating edge-deployable configurations, Jubair et al.\ \cite{jubair2021} provide the most complete deployment characterisation, validating EfficientNet-B0 (5.3\,M parameters, $\approx$21\,MB) on smartphone CPU hardware with inference times of 0.5--1.0 seconds---well within the tiered latency budget of $\leq$3\,s for screening applications \cite{nielsen1993}. Sethuraman et al.\ \cite{sethuraman2025} demonstrate DenseNet201-based screening achieving 88.6\% accuracy on a smartphone-deployable pipeline for oral potentially malignant disorders; the paper describes mobile deployment but does not report latency or RAM metrics. Sharma et al.\ \cite{sharma2025} validate the PRAYAAS mobile application (94.0\% accuracy, 5,020 images) on Android hardware but similarly omit hardware benchmarks beyond the device category. A critical finding is that not a single VLM study in the corpus demonstrates complete edge deployment validation. Even with QLoRA quantisation reducing a 7B-parameter model from $\approx$14\,GB to $\approx$2\,GB, inference on consumer smartphones remains infeasible given current memory and computational constraints \cite{ondevicellm2025}. Optimised architectures---utilising Mixture-of-Experts (Nayak et al.\ \cite{nayak2026moe}) and SSD-based detection (Kouketsu et al.\ \cite{kouketsu2024})---achieve clinical-grade sensitivity ($>$91\%) within edge-compatible parameter budgets, but neither study provides device-specific latency or memory benchmarks. Rabinovici-Cohen et al.\ \cite{rabinovici2024} achieved AUC\,=\,0.96 for OSCC classification using smartphone-acquired photographs from a 1,470-patient cohort---the high-water mark for CNN-based clinical photographic analysis---but the inference pipeline ran on server hardware rather than the smartphone used for image acquisition. The OMMT-PredNet framework \cite{li2025ommt} fuses clinical photographs with electronic medical records to achieve AUC\,=\,0.959 for malignant transformation risk prediction in 649 oral leukoplakia patients, but deployment is cloud-only.
+Among the eight studies demonstrating edge-deployable configurations, Jubair et al.\ \cite{jubair2021} provide the most complete deployment characterisation, validating EfficientNet-B0 (5.3\,M parameters, $\approx$21\,MB) on smartphone CPU hardware with inference times of 0.5--1.0 seconds---well within the tiered latency budget of $\leq$3\,s for screening applications \cite{nielsen1993}. Sethuraman et al.\ \cite{sethuraman2025} demonstrate DenseNet201-based screening achieving 88.6\% accuracy on a smartphone-deployable pipeline for oral potentially malignant disorders; the paper describes mobile deployment but does not report latency or RAM metrics. Sharma et al.\ \cite{sharma2025} validate the PRAYAAS mobile application (94.0\% accuracy, 5,020 images) on Android hardware but similarly omit hardware benchmarks beyond the device category. A critical finding is that not a single VLM study in the corpus demonstrates complete edge deployment validation. Even with QLoRA quantisation reducing a 7B-parameter model from $\approx$14\,GB to $\approx$3.5\,GB, inference on consumer smartphones remains infeasible given current memory and computational constraints \cite{ondevicellm2025}. Optimised architectures---utilising Mixture-of-Experts (Nayak et al.\ \cite{nayak2026moe}) and SSD-based detection (Kouketsu et al.\ \cite{kouketsu2024})---achieve clinical-grade sensitivity ($>$91\%) within edge-compatible parameter budgets, but neither study provides device-specific latency or memory benchmarks. Rabinovici-Cohen et al.\ \cite{rabinovici2024} achieved AUC\,=\,0.96 for OSCC classification using smartphone-acquired photographs from a 1,470-patient cohort---the high-water mark for CNN-based clinical photographic analysis---but the inference pipeline ran on server hardware rather than the smartphone used for image acquisition. The OMMT-PredNet framework \cite{li2025ommt} fuses clinical photographs with electronic medical records to achieve AUC\,=\,0.959 for malignant transformation risk prediction in 649 oral leukoplakia patients, but deployment is cloud-only.
 
 \subsection{Explainability Frameworks (RQ4)}
 
-The explainability methods employed across the 30 studies reveal a paradigm transition in progress. Three distinct generations of interpretability approaches are identified. The first generation encompasses post-hoc attribution methods (Grad-CAM, SHAP, LIME) applied to CNN classifiers, characterised by their architectural independence but epistemological limitation: they explain after the fact, imposing interpretable approximations onto models whose actual decision mechanisms may not decompose as these methods assume \cite{rudin2019}. The second generation leverages attention weights from transformer architectures as indicators of model focus, offering architectural integration superior to post-hoc methods but subject to the persistent controversy that attention weights do not necessarily constitute faithful explanations of model decisions \cite{jain2019}. The third generation---unique to VLM architectures---generates natural language explanations through chain-of-thought reasoning, enabling clinicians to engage with textual rationales in ways impossible with heatmap overlays.
+The explainability methods employed across the 28 studies reveal a paradigm transition in progress. Three distinct generations of interpretability approaches are identified. The first generation encompasses post-hoc attribution methods (Grad-CAM, SHAP, LIME) applied to CNN classifiers, characterised by their architectural independence but epistemological limitation: they explain after the fact, imposing interpretable approximations onto models whose actual decision mechanisms may not decompose as these methods assume \cite{rudin2019}. The second generation leverages attention weights from transformer architectures as indicators of model focus, offering architectural integration superior to post-hoc methods but subject to the persistent controversy that attention weights do not necessarily constitute faithful explanations of model decisions \cite{jain2019}. The third generation---unique to VLM architectures---generates natural language explanations through chain-of-thought reasoning, enabling clinicians to engage with textual rationales in ways impossible with heatmap overlays.
 
-\noindent\textbf{A critical conceptual distinction: conversational explainability versus explanation faithfulness.} These two properties are frequently conflated in the literature but are epistemologically distinct. \textit{Conversational explainability} refers to a model's ability to generate human-readable text that accompanies or describes its output---a communicative property. \textit{Explanation faithfulness} refers to the degree to which a generated explanation accurately reflects the internal computational process that produced the model's decision---a causal property \cite{takara2025faithfulness}. A VLM can be highly conversationally explainable (producing fluent, clinically plausible text) while being entirely unfaithful (generating text that bears no causal relationship to the features driving its classification). This distinction matters profoundly for patient safety: an unfaithful but fluent explanation may actively mislead a clinician by directing attention to irrelevant features or providing false reassurance about the model's reasoning. All 16 VLM/LLM studies in this corpus provide conversational explainability in the sense that they generate natural language outputs. \textit{None} of them evaluates explanation faithfulness. Specifically, no study applies perturbation-based faithfulness tests (measuring accuracy drop when model-identified decision regions are occluded), spatial grounding evaluation (comparing saliency regions against clinician-annotated lesion masks), or counterfactual consistency analysis (testing whether stated explanatory features are necessary and sufficient for the classification). The adversarial vulnerability of saliency-based explanations in medical VLMs further underscores this gap: recent work demonstrates that explanation outputs can be manipulated without changing classification decisions, revealing that explanations and decisions are computed via partially independent pathways \cite{adversarial2026}. This absence of faithfulness validation is not a minor methodological oversight but a fundamental gap with direct clinical safety implications that the field must urgently address.
+\noindent\textbf{A critical conceptual distinction: conversational explainability versus explanation faithfulness.} These two properties are frequently conflated in the literature but are epistemologically distinct. \textit{Conversational explainability} refers to a model's ability to generate human-readable text that accompanies or describes its output---a communicative property. \textit{Explanation faithfulness} refers to the degree to which a generated explanation accurately reflects the internal computational process that produced the model's decision---a causal property \cite{takara2025faithfulness}. A VLM can be highly conversationally explainable (producing fluent, clinically plausible text) while being entirely unfaithful (generating text that bears no causal relationship to the features driving its classification). This distinction matters profoundly for patient safety: an unfaithful but fluent explanation may actively mislead a clinician by directing attention to irrelevant features or providing false reassurance about the model's reasoning. All 15 VLM/LLM studies in this corpus provide conversational explainability in the sense that they generate natural language outputs. \textit{None} of them evaluates explanation faithfulness. Specifically, no study applies perturbation-based faithfulness tests (measuring accuracy drop when model-identified decision regions are occluded), spatial grounding evaluation (comparing saliency regions against clinician-annotated lesion masks), or counterfactual consistency analysis (testing whether stated explanatory features are necessary and sufficient for the classification). The adversarial vulnerability of saliency-based explanations in medical VLMs further underscores this gap: recent work demonstrates that explanation outputs can be manipulated without changing classification decisions, revealing that explanations and decisions are computed via partially independent pathways \cite{adversarial2026}. This absence of faithfulness validation is not a minor methodological oversight but a fundamental gap with direct clinical safety implications that the field must urgently address.
 
-\noindent\textbf{Faithfulness properties of XAI methods in the corpus.} Although no included study conducts empirical faithfulness evaluation, the theoretical faithfulness properties of the three XAI method generations identified above are well-characterised in the interpretability literature and can be assessed against the corpus. Table~\ref{tab:xai_faithfulness} presents this assessment. The key finding is that faithfulness guarantees degrade progressively from the first to the third generation: SHAP offers the strongest theoretical grounding via Shapley axioms, while chain-of-thought explanations from VLMs provide no formal causal guarantee whatsoever. Crucially, the dominant generation in this corpus---CoT from VLMs (16 of 30 studies)---has the weakest faithfulness basis. This means that the most linguistically compelling and clinically communicative explanations in the corpus are simultaneously those with no formal guarantee of reflecting the model's actual decision process.
+\noindent\textbf{Faithfulness properties of XAI methods in the corpus.} Although no included study conducts empirical faithfulness evaluation, the theoretical faithfulness properties of the three XAI method generations identified above are well-characterised in the interpretability literature and can be assessed against the corpus. Table~\ref{tab:xai_faithfulness} presents this assessment. The key finding is that faithfulness guarantees degrade progressively from the first to the third generation: SHAP offers the strongest theoretical grounding via Shapley axioms, while chain-of-thought explanations from VLMs provide no formal causal guarantee whatsoever. Crucially, the dominant generation in this corpus---CoT from VLMs (15 of 28 studies)---has the weakest faithfulness basis. This means that the most linguistically compelling and clinically communicative explanations in the corpus are simultaneously those with no formal guarantee of reflecting the model's actual decision process.
 
 \begin{table*}[htbp]
 \centering
-\caption{Theoretical Faithfulness Properties of XAI Methods Used in the 30 Included Studies. No study in the corpus empirically evaluates faithfulness; this table applies established XAI theory to the methods observed. \textbf{n} = approximate number of included studies using this method type (based on Appendix~B extraction). Sources: Shapley axioms \cite{lundberg2017}; LIME local fidelity \cite{ribeiro2016}; Grad-CAM gradient path \cite{selvaraju2017}; attention faithfulness controversy \cite{jain2019}; CoT causal gap \cite{takara2025faithfulness}.}
+\caption{Theoretical Faithfulness Properties of XAI Methods Used in the 28 Included Studies. No study in the corpus empirically evaluates faithfulness; this table applies established XAI theory to the methods observed. \textbf{n} = approximate number of included studies using this method type (based on Appendix~B extraction). Sources: Shapley axioms \cite{lundberg2017}; LIME local fidelity \cite{ribeiro2016}; Grad-CAM gradient path \cite{selvaraju2017}; attention faithfulness controversy \cite{jain2019}; CoT causal gap \cite{takara2025faithfulness}.}
 \label{tab:xai_faithfulness}
 \footnotesize
 \renewcommand{\arraystretch}{1.35}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{p{2.4cm} l p{4.5cm} p{4.5cm} c l}
+\begin{tabular}{L{2.4cm} L{1.8cm} L{4.4cm} L{4.3cm} c L{2.0cm}}
 \toprule
 \textbf{XAI Method} & \textbf{Generation} & \textbf{Theoretical Faithfulness Basis} & \textbf{Key Limitation for Medical AI} & \textbf{n} & \textbf{Empirically Eval.?} \\
 \midrule
 SHAP                & 1st (post-hoc)   & Grounded in Shapley axioms (efficiency, symmetry, dummy, linearity): uniquely identifies each feature's marginal contribution \cite{lundberg2017} & KernelSHAP uses approximations that may violate exact Shapley values at scale; explanations still post-hoc, not causal & $\sim$3 & None \\
 LIME                & 1st (post-hoc)   & Locally faithful linear surrogate model around a prediction point \cite{ribeiro2016} & Locality radius is arbitrary; local fidelity does not imply global faithfulness; perturbation seeds introduce instability & $\sim$2 & None \\
 Grad-CAM            & 1st (post-hoc)   & Gradient of class score w.r.t.\ final conv.\ feature map; spatially localises discriminative regions \cite{selvaraju2017} & Gradient path $\neq$ causal mechanism; explanations shown to be manipulable without changing classification \cite{adversarial2026} & $\sim$6 & None \\
-Attention weights   & 2nd (architectural) & Integrated into model: softmax attention directly reflects learned token-to-token relevance & Attention is not faithful explanation: multiple distinct attention distributions produce identical outputs \cite{jain2019}; correlation $\neq$ causation & $\sim$3 & None \\
-Chain-of-Thought (CoT) & 3rd (VLM-native) & None formal: CoT is a \textit{communicative} property, not a causal one; text is generated by the same model making the classification & Generated rationale may be a post-hoc rationalisation with no causal link to classification features \cite{takara2025faithfulness}; cannot be tested by perturbation without architectural modification & 16 & None \\
+Attention weights   & 2nd (architectural) & Integrated into model: softmax attention directly reflects learned token-to-token relevance & Attention is not faithful explanation: multiple distinct attention distributions produce identical outputs \cite{jain2019}; correlation $\neq$ causation & $\sim$2 & None \\
+Chain-of-Thought (CoT) & 3rd (VLM-native) & None formal: CoT is a \textit{communicative} property, not a causal one; text is generated by the same model making the classification & Generated rationale may be a post-hoc rationalisation with no causal link to classification features \cite{takara2025faithfulness}; cannot be tested by perturbation without architectural modification & 15 & None \\
 \bottomrule
 \end{tabular}%
 }% end resizebox
 \par\smallskip
-\noindent\begin{minipage}{\linewidth}\raggedright\footnotesize\textit{Summary: The XAI methods used in this corpus range from weakly theoretically grounded (SHAP, LIME) to formally ungrounded (CoT). The generation with the greatest corpus penetration (CoT, 53\% of studies) offers no theoretical faithfulness guarantee. All three generations share a common failure: none of the 30 studies applies empirical faithfulness evaluation. Recommended future practice: perturbation-based tests (occlude model-identified regions and measure accuracy drop), spatial grounding against clinician annotations, and counterfactual consistency checks should be adopted as standard in oral lesion AI explainability research.}\end{minipage}
+\noindent\begin{minipage}{\linewidth}\raggedright\footnotesize\textit{Summary: The XAI methods used in this corpus range from weakly theoretically grounded (SHAP, LIME) to formally ungrounded (CoT). The generation with the greatest corpus penetration (CoT, 54\% of studies) offers no theoretical faithfulness guarantee. All three generations share a common failure: none of the 28 studies applies empirical faithfulness evaluation. Recommended future practice: perturbation-based tests (occlude model-identified regions and measure accuracy drop), spatial grounding against clinician annotations, and counterfactual consistency checks should be adopted as standard in oral lesion AI explainability research.}\end{minipage}
 \end{table*}
 
 \subsection{Quality Assessment: QUADAS-2 Results}\label{sec:quadas_results}
@@ -680,7 +701,7 @@ To provide comprehensive bias evaluation, the full QUADAS-2 framework was applie
 
 \begin{table*}[htbp]
 \centering
-\caption{Summary of QUADAS-2 Risk of Bias Assessment across all four domains (n = 30)}
+\caption{Summary of QUADAS-2 Risk of Bias Assessment across all four domains (n = 28)}
 \label{tab:quadas}
 \footnotesize
 \renewcommand{\arraystretch}{1.3}
@@ -688,24 +709,24 @@ To provide comprehensive bias evaluation, the full QUADAS-2 framework was applie
 \toprule
 \textbf{Risk Category} & \textbf{Patient Selection} & \textbf{Index Test} & \textbf{Reference Standard} & \textbf{Flow and Timing} \\
 \midrule
-Low Risk & 13 (43\%) & 11 (37\%) & 22 (73\%) & 14 (47\%) \\
-High Risk & 8 (27\%) & 12 (40\%) & 3 (10\%) & 7 (23\%) \\
-Unclear Risk & 9 (30\%) & 7 (23\%) & 5 (17\%) & 9 (30\%) \\
+Low Risk & 11 (39\%) & 11 (39\%) & 20 (71\%) & 13 (46\%) \\
+High Risk & 8 (29\%) & 12 (43\%) & 3 (11\%) & 7 (25\%) \\
+Unclear Risk & 9 (32\%) & 5 (18\%) & 5 (18\%) & 8 (29\%) \\
 \bottomrule
 \end{tabular}
 \vspace{4pt}
 \begin{minipage}{\linewidth}\raggedright\textit{Note: The full per-study QUADAS-2 assessment matrix is provided in Supplementary Material A.}\end{minipage}
 \end{table*}
 
-The Index Test domain reveals the highest proportion of high-risk ratings (40\%, n = 12), driven by studies that (i) did not prespecify classification thresholds, (ii) optimised decision boundaries on the same data used for performance reporting, or (iii) lacked independence between the AI system and the reference standard interpretation. The Reference Standard domain shows the most favourable profile (73\% low risk), reflecting that most studies appropriately used histopathological confirmation as ground truth. However, five studies received unclear ratings where the reference standard process was inadequately described. The Flow and Timing domain identified concerns in 23\% of studies where temporal gaps between image acquisition and reference diagnosis were unreported or inconsistent across participants, introducing potential spectrum bias.
+The Index Test domain reveals the highest proportion of high-risk ratings (43\%, n = 12), driven by studies that (i) did not prespecify classification thresholds, (ii) optimised decision boundaries on the same data used for performance reporting, or (iii) lacked independence between the AI system and the reference standard interpretation. The Reference Standard domain shows the most favourable profile (71\% low risk), reflecting that most studies appropriately used histopathological confirmation as ground truth. However, five studies received unclear ratings where the reference standard process was inadequately described. The Flow and Timing domain identified concerns in 25\% of studies where temporal gaps between image acquisition and reference diagnosis were unreported or inconsistent across participants, introducing potential spectrum bias.
 
-For Patient Selection specifically, the distribution was: 43\% low risk (n = 13), 27\% high risk (n = 8), 30\% unclear risk (n = 9). Representative low-risk studies include Bazi et al.\ \cite{dumancic2026}, Hosokawa et al.\ \cite{hosokawa2026}, Cimino et al.\ \cite{cimino2025}, Nayak et al.\ \cite{nayak2026moe}, Li et al.\ \cite{li2025ommt}, Rabinovici-Cohen et al.\ \cite{rabinovici2024}, Gao et al.\ \cite{gao2025}, Jang et al.\ \cite{jang2026}, Zhan et al.\ \cite{ayadi2025}, Adeoye et al.\ \cite{adeoye2023}, Alabi et al.\ \cite{alabi2022}, Ferrer-S\'{a}nchez et al.\ \cite{ferrer2022}, and Jubair et al.\ \cite{jubair2021}. High-risk studies include Sethuraman et al.\ \cite{sethuraman2025}, Sukhanova et al.\ \cite{sukhanova2026}, Zhang et al.\ \cite{zhang2025dentalGPT}, Liu et al.\ \cite{liu2025dental}, Hao et al.\ \cite{hao2025}, Zhang (SegORG) et al.\ \cite{zhang2025segorg}, Zhang (OralGPT) et al.\ \cite{zhang2025oralgpt}, and Figueroa et al.\ \cite{figueroa2022}. Unclear-risk studies include Sharma et al.\ \cite{sharma2025}, de Chauveron et al.\ \cite{dechauveron2025}, Kouketsu et al.\ \cite{kouketsu2024}, Chilet-Martos et al.\ \cite{ramit2026}, Hassanein et al.\ \cite{hassanein2026}, Sundar et al.\ \cite{ms2026}, Liu et al.\ \cite{liu2024peft}, Elbatel et al.\ \cite{elbatel2024}, and Parola et al.\ \cite{parola2024}.
+For Patient Selection specifically, the distribution was: 39\% low risk (n = 11), 29\% high risk (n = 8), 32\% unclear risk (n = 9). Representative low-risk studies include Bazi et al.\ \cite{dumancic2026}, Hosokawa et al.\ \cite{hosokawa2026}, Cimino et al.\ \cite{cimino2025}, Nayak et al.\ \cite{nayak2026moe}, Li et al.\ \cite{li2025ommt}, Rabinovici-Cohen et al.\ \cite{rabinovici2024}, Zhan et al.\ \cite{ayadi2025}, Adeoye et al.\ \cite{adeoye2023}, Alabi et al.\ \cite{alabi2022}, Ferrer-S\'{a}nchez et al.\ \cite{ferrer2022}, and Jubair et al.\ \cite{jubair2021}. High-risk studies include Sethuraman et al.\ \cite{sethuraman2025}, Sukhanova et al.\ \cite{sukhanova2026}, Zhang et al.\ \cite{zhang2025dentalGPT}, Liu et al.\ \cite{liu2025dental}, Hao et al.\ \cite{hao2025}, Zhang (SegORG) et al.\ \cite{zhang2025segorg}, Zhang (OralGPT) et al.\ \cite{zhang2025oralgpt}, and Figueroa et al.\ \cite{figueroa2022}. Unclear-risk studies include Sharma et al.\ \cite{sharma2025}, de Chauveron et al.\ \cite{dechauveron2025}, Kouketsu et al.\ \cite{kouketsu2024}, Chilet-Martos et al.\ \cite{ramit2026}, Hassanein et al.\ \cite{hassanein2026}, Sundar et al.\ \cite{ms2026}, Liu et al.\ \cite{liu2024peft}, Elbatel et al.\ \cite{elbatel2024}, and Parola et al.\ \cite{parola2024}.
 
 Poor reporting practices drive the high proportion of unclear-risk ratings. Across the included studies, a recurring pattern emerged: authors described their training data as ``collected from [institution]'' and left sampling strategy, inclusion criteria, and temporal coverage entirely unspecified. Readers---and reviewers---are therefore unable to judge whether the reported accuracy would hold in a different clinical setting. The high-risk studies compound this problem. Most relied on case-control designs that deliberately enriched datasets with pathological cases, a choice that inflates sensitivity metrics and renders the figures misleading when applied to screening populations where disease prevalence is far lower.
 
-\noindent\textbf{Unassessed QUADAS-2 domains: Index Test, Reference Standard, and Flow and Timing.}
+\noindent\textbf{Interpreting the non-Patient-Selection domains.}
 
-Full four-domain QUADAS-2 assessment was not conducted for this review. The decision to restrict formal rating to the Patient Selection domain reflects a pragmatic constraint: the included studies are predominantly AI model development papers rather than diagnostic accuracy studies in the classical sense, and many do not report the clinical workflow details (reference standard procedures, time intervals between index test and reference standard, handling of uninterpretable results) that the remaining three domains require. Applying the full instrument to papers that do not report the necessary information would produce predominantly ``unclear risk'' ratings that add noise rather than signal. This limitation is explicitly acknowledged as a methodological weakness, and the three unassessed domains are discussed qualitatively below as important but unquantified bias sources.
+Full four-domain QUADAS-2 assessment \emph{was} conducted for this review. However, the included studies are predominantly AI model development papers rather than classical diagnostic accuracy studies, and many omit the workflow details needed for a highly discriminating assessment of the Index Test, Reference Standard, and Flow and Timing domains. As a result, those three domains remain more vulnerable to reporting-driven uncertainty than Patient Selection, and their ratings should be interpreted as informative but still constrained by incomplete primary-study reporting.
 
 \begin{itemize}[leftmargin=*, itemsep=2pt]
 \item \textbf{Index Test domain} assesses whether the index test (here, the AI classification system) was conducted and interpreted without knowledge of the reference standard result, and whether a pre-specified threshold was applied. In the present corpus, most studies train and evaluate on fixed dataset splits where labels are known during model development, and few report whether image selection for test sets was conducted without knowledge of the ground-truth label. This creates potential for \textit{incorporation bias} (where the index test and reference standard share information) and \textit{threshold bias} (where classification thresholds are optimised post-hoc on the test set). These risks are unquantified but likely prevalent given the common practice of threshold selection based on validation set performance.
@@ -724,69 +745,58 @@ Full four-domain QUADAS-2 assessment was not conducted for this review. The deci
 %% ============================================================
 
 \noindent\textbf{Architecture-Deployment Paradox: quantitative summary.}
-The evidence above reveals a structural inversion quantified in full in
-Table~\ref{tab:paradox} (Section~\ref{sec:discussion}):
-as architectural sophistication increases from CNN to Hybrid to VLM, edge-validation rates
-\emph{decrease} sharply.
-Among the 30 included studies, \textbf{8 of 30 (27\%)} validate on edge hardware overall;
-disaggregated by architecture family, CNN-based systems achieve a 50\% edge-validation rate
-(4/8), hybrid systems 25\% (2/8), and VLM/LLM systems only 6\% (1/16).
-Only \textbf{1 of 30 studies (3\%)} reports end-to-end inference latency.
-This quantitative gap between PEFT adoption (47\%) and real-device validation (27\%)
-constitutes the Architecture-Deployment Paradox discussed in
-Section~\ref{sec:discussion}.
+The evidence above points to a persistent mismatch between model adaptation choices and deployment reporting. Among the 28 included studies, \textbf{13 of 28 (46\%)} employ PEFT, \textbf{8 of 28 (29\%)} report any deployment-related evidence, and only \textbf{1 of 28 (4\%)} reports end-to-end inference latency on target hardware. This gap between optimisation effort and deployment verification underpins the Architecture-Deployment Paradox discussed in this review.
 
-\subsection{Principal Findings: The Architecture-Deployment Paradox}
+\subsection{Principal Findings}
 
-The central finding is the Architecture-Deployment Paradox: the models best suited for clinical communication (VLMs with natural language interaction) are precisely those least deployable in the settings that most need them. This paradox is not merely an engineering gap---it reflects a fundamental tension between model expressiveness and computational economy that defines the current frontier.
+The central finding is an Architecture-Deployment Paradox. Models most attractive for natural-language clinical interaction are progressing faster than their operational validation for deployment-constrained settings. This is not merely an engineering gap; it reflects a persistent tension between model expressiveness and implementation feasibility.
 
-\noindent\textbf{Quantifying the paradox.} Table~\ref{tab:paradox} aggregates the key evidence using counts already extracted from the 30 included studies. The figures reveal a striking inversion: as architectural sophistication increases (CNN $\rightarrow$ Hybrid $\rightarrow$ VLM), edge validation rates decrease sharply.
+\noindent\textbf{Quantifying the paradox.} Table~\ref{tab:paradox} aggregates the most decision-relevant indicators from the current evidence base.
 
 \begin{table*}[htbp]
 \centering
-\caption{Architecture-Deployment Paradox: Quantified Evidence (n\,=\,30)}
+\caption{Architecture-Deployment Paradox: Summary Indicators (n\,=\,28)}
 \label{tab:paradox}
 \footnotesize
 \renewcommand{\arraystretch}{1.25}
-\begin{tabular}{l c c c c}
+\begin{tabular}{l c}
 \toprule
-\textbf{Architecture} & \textbf{n} & \textbf{Latency} & \textbf{Real-device} & \textbf{PEFT} \\
-\textbf{Family} & & \textbf{Reported} & \textbf{Validated} & \textbf{Adopted} \\
+\textbf{Indicator} & \textbf{Value} \\
 \midrule
-CNN / Transfer Learning & 8 & 1 (13\%) & 5 (63\%) & 0 (0\%) \\
-Hybrid DL & 6 & 0 (0\%) & 2 (33\%) & 0 (0\%) \\
-VLM / LLM & 16 & 0 (0\%) & 1 (6\%) & 14 (88\%) \\
-\midrule
-\textbf{All studies} & \textbf{30} & \textbf{1 (3\%)} & \textbf{8 (27\%)} & \textbf{14 (47\%)} \\
+Studies using PEFT & 13 (46\%) \\
+Studies reporting any deployment-related evidence & 8 (29\%) \\
+Studies reporting end-to-end latency on target hardware & 1 (4\%) \\
+Studies reporting peak memory during inference & 0 (0\%) \\
+Studies reporting explanation faithfulness evaluation & 0 (0\%) \\
 \bottomrule
 \end{tabular}
 \vspace{4pt}
-\begin{minipage}{\linewidth}\raggedright\footnotesize\textit{Latency Reported = study provides per-image inference time on target hardware. Real-device Validated = inference benchmarked on physical mobile/embedded device (includes Partial-status studies). PEFT Adopted = any LoRA, adapter, or quantisation-based PEFT method applied.}\end{minipage}
+\begin{minipage}{\linewidth}\raggedright\footnotesize\textit{Deployment-related evidence includes any explicit device-facing, deployment-compatible, or hardware-specific report extracted in Table~\ref{tab:edgedeploy}. Latency requires a reported per-image or end-to-end runtime on target hardware. Faithfulness evaluation refers to any empirical test of whether explanations track model decision behaviour.}\end{minipage}
 \end{table*}
 
-Three findings from Table~\ref{tab:paradox} demand attention. First, only \textbf{1 of 30 studies} (3\%) reports end-to-end inference latency---the single most important deployment metric---making cross-study comparability essentially impossible. Second, VLMs, despite high PEFT adoption (88\%, 14 of 16 studies), deliver the lowest real-device validation rate (6\%): only Nayak et al.\ \cite{nayak2026moe} demonstrate partial edge-compatible execution. Third, CNNs, though computationally economical, are disappearing from the literature (27\% of corpus, all pre-2025 dominant), replaced by architecturally capable but deployment-unvalidated VLMs.
+Three findings from Table~\ref{tab:paradox} demand attention. First, only \textbf{1 of 28 studies} (4\%) reports end-to-end inference latency---the single most important deployment metric---making cross-study comparability essentially impossible. Second, PEFT adoption substantially outpaces deployment verification: many studies optimise training efficiency, but few follow through with runtime evidence on target hardware. Third, the literature's growing emphasis on VLM-style interaction is not yet matched by rigorous reporting on memory, latency, or explanation faithfulness, leaving translational claims ahead of operational validation.
 
-\noindent\textbf{Model size distribution.} Across studies reporting parameter counts (n\,=\,12 of 30, 40\%), a bimodal distribution is apparent: eight studies fall in the $<$100\,M parameter range (CNN/hybrid class, edge-compatible), and four exceed 7\,B parameters (VLM class, cloud-only). The 100\,M--7\,B intermediate range---where sub-billion VLMs such as Phi-3-mini (3.8\,B) and SmolVLM (500\,M) reside---is entirely unrepresented in the corpus, confirming that the design space most relevant to tiered clinical deployment has not yet been explored for oral lesion classification.
+\noindent\textbf{Model size distribution.} Across studies reporting parameter counts (n\,=\,12 of 28, 43\%), a bimodal distribution is apparent: eight studies fall in the $<$100\,M parameter range (CNN/hybrid class, edge-compatible), and four exceed 7\,B parameters (VLM class, cloud-only). The 100\,M--7\,B intermediate range---where sub-billion VLMs such as Phi-3-mini (3.8\,B) and SmolVLM (500\,M) reside---is entirely unrepresented in the corpus, confirming that the design space most relevant to tiered clinical deployment has not yet been explored for oral lesion classification.
 
 Consider the contrast between Jubair et al.\ \cite{jubair2021} and Hao et al.\ \cite{hao2025}. The former achieves clinically useful classification with a 5.3\,M-parameter EfficientNet deployable on a smartphone in under one second. The latter provides rich diagnostic dialogue through OralGPT-Omni but requires GPU infrastructure inaccessible in the rural South Asian clinics where oral cancer prevalence is highest. The 1,300-fold parameter gap between these architectures maps directly onto an equity gap in healthcare access.
 
 \subsection{Comparison with Prior Reviews}
 
-Positioning this review against the eight prior SLRs identified in Section~\ref{sec:results}, several novel contributions emerge. Where Warin and Suebnukarn \cite{warin2024} catalogue architectures descriptively, this review analyses their deployment implications quantitatively. Where Sahoo et al.\ \cite{sahoo2024} pool diagnostic accuracy estimates, this review examines the conditions under which those accuracies are achievable in practice. Where Ferro et al.\ \cite{ferro2022} approach point-of-care deployment, this review formalises the latency constraints and parameter budgets that define feasibility. This review also documents a literature that literally did not exist when prior reviews were conducted: of the 15 VLM/LLM studies included, 13 were published in 2025--2026---after the search windows of all eight comparison reviews had closed.
+Positioning this review against the eight prior SLRs identified in Section~\ref{sec:results}, several novel contributions emerge. Where Warin and Suebnukarn \cite{warin2024} catalogue architectures descriptively, this review analyses their deployment implications quantitatively. Where Sahoo et al.\ \cite{sahoo2024} pool diagnostic accuracy estimates, this review examines the conditions under which those accuracies are achievable in practice. Where Ferro et al.\ \cite{ferro2022} approach point-of-care deployment, this review formalises the latency constraints and parameter budgets that define feasibility. This review also captures a body of VLM-focused literature that post-dates the search windows of earlier oral lesion AI reviews.
 
 \subsection{Faithfulness versus Fluency: The Credibility Gap}
 
-The paradigm shift from saliency maps to natural language explanations presents both opportunity and risk. The opportunity is clear: clinicians can engage with textual rationales in ways impossible with heatmap overlays. A SHAP plot requires statistical literacy to interpret; a sentence stating ``the ulcerated margin with rolled borders suggests invasive malignancy'' integrates directly into clinical reasoning. Large language models are fluent confabulators---they generate convincing text whether or not it accurately reflects their decision process. As documented in Section~5.5, the complete absence of explanation faithfulness validation across the corpus represents a systemic methodological deficit rather than an isolated oversight. The clinical stakes are substantial: if VLM-generated explanations are fluent but unfaithful---plausibly describing features that do not actually drive classification decisions---they risk actively misleading clinicians into false confidence, with direct implications for diagnostic accuracy and patient safety. Addressing this gap requires borrowing validation paradigms from the broader NLP interpretability literature, including perturbation-based faithfulness tests and clinician-in-the-loop evaluation protocols.
+The paradigm shift from saliency maps to natural language explanations presents both opportunity and risk. The opportunity is clear: clinicians can engage with textual rationales in ways impossible with heatmap overlays. A SHAP plot requires statistical literacy to interpret; a sentence stating ``the ulcerated margin with rolled borders suggests invasive malignancy'' integrates directly into clinical reasoning. Large language models are fluent confabulators---they generate convincing text whether or not it accurately reflects their decision process. As documented in Section~3.6, the complete absence of explanation faithfulness validation across the corpus represents a systemic methodological deficit rather than an isolated oversight. The clinical stakes are substantial: if VLM-generated explanations are fluent but unfaithful---plausibly describing features that do not actually drive classification decisions---they risk actively misleading clinicians into false confidence, with direct implications for diagnostic accuracy and patient safety. Addressing this gap requires borrowing validation paradigms from the broader NLP interpretability literature, including perturbation-based faithfulness tests and clinician-in-the-loop evaluation protocols.
 
 \subsection{PEFT as Necessary but Insufficient}
 
-The 47\% PEFT adoption rate demonstrates that the research community recognises computational efficiency as a design constraint. Yet parameter-efficient fine-tuning, as currently practised, addresses only the \textit{training} bottleneck. A LoRA adapter reduces trainable parameters from billions to millions, but inference still requires loading and computing through the full frozen backbone. True deployment feasibility requires complementary techniques applied at the inference stage.
+The 46\% PEFT adoption rate demonstrates that the research community recognises computational efficiency as a design constraint. Yet parameter-efficient fine-tuning, as currently practised, addresses only the \textit{training} bottleneck. A LoRA adapter reduces trainable parameters from billions to millions, but inference still requires loading and computing through the full frozen backbone. True deployment feasibility requires complementary techniques applied at the inference stage.
 
-\noindent\textbf{LoRA rank and quantisation trade-offs.} Across the 16 LoRA-employing studies, reported rank values span $r = 4$ to $r = 64$. Lower ranks ($r \leq 8$) minimise trainable parameter counts (typically $<$0.1\% of total parameters) but may underfit complex visual-linguistic alignment tasks; higher ranks ($r \geq 32$) recover more representational capacity at the cost of larger adapter weight files. No study in the corpus reports an ablation over rank values for oral imaging tasks, making it impossible to identify an evidence-based rank recommendation for this domain. QLoRA \cite{dettmers2023} combines LoRA with 4-bit NormalFloat quantisation of the frozen backbone, reducing a 7B-parameter model from $\approx$14\,GB (BF16) to $\approx$2\,GB (NF4)---a 7$\times$ memory reduction that brings the model within the RAM envelope of a high-end smartphone. However, 4-bit quantisation introduces accuracy degradation that varies by task and has not been characterised for oral lesion classification; the two studies employing QLoRA in this corpus (Hao et al.\ \cite{hao2025}; Liu et al.\ \cite{liu2025dental}) do not report quantisation-accuracy trade-off curves.
+\noindent\textbf{LoRA rank and quantisation trade-offs.} Across the 13 LoRA- and QLoRA-employing studies, reported rank values span $r = 4$ to $r = 64$. Lower ranks ($r \leq 8$) minimise trainable parameter counts (typically $<$0.1\% of total parameters) but may underfit complex visual-linguistic alignment tasks; higher ranks ($r \geq 32$) recover more representational capacity at the cost of larger adapter weight files. No study in the corpus reports an ablation over rank values for oral imaging tasks, making it impossible to identify an evidence-based rank recommendation for this domain. QLoRA \cite{dettmers2023} combines LoRA with 4-bit NormalFloat quantisation of the frozen backbone, reducing a 7B-parameter model from $\approx$14\,GB (BF16) to $\approx$3.5\,GB (NF4)---a 4$\times$ memory reduction that brings the model within the RAM envelope of a high-end smartphone. However, 4-bit quantisation introduces accuracy degradation that varies by task and has not been characterised for oral lesion classification; the two studies employing QLoRA in this corpus (Hao et al.\ \cite{hao2025}; Liu et al.\ \cite{liu2025dental}) do not report quantisation-accuracy trade-off curves.
 
-\noindent\textbf{Deployment toolchains.} Practical mobile and edge deployment requires not only a compressed model but a runtime environment capable of executing it efficiently on target hardware. The dominant toolchains for mobile deployment are: \textit{llama.cpp} (CPU-optimised C++ inference for GGUF-quantised models, supporting ARM and x86 processors), \textit{MLC-LLM} (GPU-accelerated inference via TVM compilation for Android/iOS/WebGPU), \textit{ExecuTorch} (Meta's on-device inference framework for PyTorch models, targeting iOS/Android NPUs), and \textit{ONNX Runtime Mobile} (cross-platform inference for ONNX-exported models). None of the included studies report which runtime was used for mobile deployment, and none benchmark the same model across multiple runtimes. This makes it impossible to assess whether reported latency figures reflect the model's fundamental computational requirements or the efficiency of a particular runtime implementation. The recently published on-device LLM benchmarking study by Xu et al.\ \cite{ondevicellm2025} demonstrates that runtime choice can alter inference latency by 2--5$\times$ for the same model on the same hardware---a difference large enough to determine whether a model meets or fails the $\leq$3\,s clinical latency threshold. Future work on oral lesion VLMs must specify the complete deployment stack: model format (GGUF, ONNX, TFLite), quantisation scheme (INT4, INT8, FP16), runtime (llama.cpp, MLC-LLM, ExecuTorch), and target hardware (CPU/GPU/NPU, with specific chip model and clock speed).
+\noindent\textbf{Deployment toolchains.} Practical mobile and edge deployment requires not only a compressed model but a runtime environment capable of executing it efficiently on target hardware. The dominant toolchains for mobile deployment are: \textit{llama.cpp} (CPU-optimised C++ inference for GGUF-quantised models, supporting ARM and x86 processors), \textit{MLC-LLM} (GPU-accelerated inference via TVM compilation for Android/iOS/WebGPU), \textit{ExecuTorch} (Meta's on-device inference framework for PyTorch models, targeting iOS/Android NPUs), and \textit{ONNX Runtime Mobile} (cross-platform inference for ONNX-exported models). None of the included studies report which runtime was used for mobile deployment, and none benchmark the same model across multiple runtimes. This makes it impossible to assess whether reported latency figures reflect the model's fundamental computational requirements or the efficiency of a particular runtime implementation. Recent on-device LLM benchmarking studies \cite{ondevicellm2025, edgellm2025} demonstrate that runtime choice can alter inference latency by 2--5$\times$ for the same model on the same hardware---a difference large enough to determine whether a model meets or fails the $\leq$3\,s clinical latency threshold---while edge-cloud collaborative inference remains an active research frontier \cite{edgecloud2025survey}. Future work on oral lesion VLMs must specify the complete deployment stack: model format (GGUF, ONNX, TFLite), quantisation scheme (INT4, INT8, FP16), runtime (llama.cpp, MLC-LLM, ExecuTorch), and target hardware (CPU/GPU/NPU, with specific chip model and clock speed).
 
-The parameter efficiency metric $\eta$ proposed in Section~\ref{sec:peft_results} reveals that LoRA-adapted VLMs achieve superior accuracy-per-trained-parameter ratios compared to fully fine-tuned CNNs, but says nothing about inference-time resource consumption. Future work must develop analogous metrics for inference efficiency---accuracy per FLOP or accuracy per watt---that capture deployment-relevant constraints and enable fair cross-architecture comparison.
+The heterogeneity of PEFT reporting in the corpus---with studies variously reporting rank, trainable parameter count, and percentage reduction against inconsistent baselines---precludes any formal pooled efficiency comparison between LoRA-adapted VLMs and fully fine-tuned CNNs. What can be stated is that LoRA and QLoRA adaptation consistently reduce training-time parameter footprints to well below 1\% of total model weights for the studies in this corpus, whereas CNN transfer learning (full head retraining) typically trains 5--30\% of total parameters. Critically, neither metric addresses inference-time resource consumption. Future work must develop analogous metrics for inference efficiency---accuracy per FLOP or accuracy per watt---that capture deployment-relevant constraints and enable fair cross-architecture comparison.
 
 \subsection{Clinical Implications: A Tiered Deployment Framework}
 
@@ -797,19 +807,19 @@ The evidence supports a tiered deployment framework for oral lesion AI in Southe
 
 This review has several limitations, organised by category.
 
-\noindent\textbf{Single-reviewer screening and reproducibility.} This review was conducted by a single primary investigator (AQB) without PROSPERO pre-registration, which increases the potential for selection and interpretation bias compared with team-conducted reviews. A 10\% random supervisory audit (n\,=\,3 studies) achieved Cohen's $\kappa$ = 1.0 on the audited sample, providing limited but positive evidence of consistency; however, a 10\% audit cannot statistically guarantee agreement across the full corpus. The absence of a second independent screener means that inter-rater reliability for the full 66-record Phase 2 full-text review cannot be formally reported. Prospective registration and dual-reviewer screening with formal inter-rater statistics should be adopted in future iterations of this review.
+\noindent\textbf{Single-reviewer screening and reproducibility.} This review was conducted by a single primary investigator (AQB) without PROSPERO pre-registration, which increases the potential for selection and interpretation bias compared with team-conducted reviews. A 10\% random supervisory audit (n\,=\,7 full-text records) achieved Cohen's $\kappa$ = 1.0 on the audited sample, providing limited but positive evidence of consistency; however, a 10\% audit cannot statistically guarantee agreement across the full corpus. The absence of a second independent screener means that inter-rater reliability for the full 66-record Phase 2 full-text review cannot be formally reported. These safeguards reduce, but do not eliminate, the risk of selection bias. Prospective registration and dual-reviewer screening with formal inter-rater statistics should be adopted in future iterations of this review.
 
-\noindent\textbf{Retrieval completeness and Google Scholar truncation.} The Google Scholar search was limited to the top-200 results ordered by Google's proprietary relevance ranking. Records beyond this threshold were not retrieved. This truncation introduces a potential recency and citation-count bias: highly cited older studies and recently indexed preprints with few citations may both be underrepresented. The search was executed on 3~May 2026; results may differ if re-executed at a later date due to Google Scholar's dynamic re-ranking. Forward and backward citation chaining was \textit{not} performed as a supplementary retrieval strategy; this represents a reproducibility gap that may have resulted in omission of relevant studies not indexed by the four databases searched. The decision to prioritise Scopus, PubMed, Google Scholar, and arXiv over IEEE Xplore and Web of Science was motivated by coverage of the VLM/AI literature (Scopus + arXiv) and clinical literature (PubMed); IEEE Xplore and Web of Science were considered secondary given Scopus's indexing overlap, but their exclusion may have omitted conference proceedings and technical reports. The automated Phase 1 scorer (100\% recall, 34\% precision on 50 calibration records) confirms conservative threshold behaviour, but borderline-relevant records with scores of 2/5 were excluded without human review.
+\noindent\textbf{Retrieval completeness and Google Scholar truncation.} The Google Scholar search was limited to the top-200 results ordered by Google's proprietary relevance ranking. Records beyond this threshold were not retrieved. This truncation introduces a potential recency and citation-count bias: highly cited older studies and recently indexed preprints with few citations may both be underrepresented. The search was executed on 3~May 2026; results may differ if re-executed at a later date due to Google Scholar's dynamic re-ranking. Forward and backward citation chaining was \textit{not} performed as a supplementary retrieval strategy; this represents a reproducibility gap that may have resulted in omission of relevant studies not indexed by the four databases searched. The decision to prioritise Scopus, PubMed, Google Scholar, and arXiv over IEEE Xplore and Web of Science was motivated by coverage of the VLM/AI literature (Scopus + arXiv) and clinical literature (PubMed); IEEE Xplore and Web of Science were considered secondary given Scopus's indexing overlap, but their exclusion may have omitted conference proceedings and technical reports. The automated Phase 1 scorer showed conservative behaviour on the 50-record calibration subset, but borderline-relevant records with scores of 2/5 were excluded without full human review.
 
-\noindent\textbf{Quality assessment scope.} Formal QUADAS-2 assessment was applied across all four domains (Patient Selection, Index Test, Reference Standard, Flow and Timing); see Table~\ref{tab:quadas}. However, the three non-Patient-Selection domains produced predominantly ``unclear risk'' ratings due to insufficient reporting in the included studies, limiting the discriminatory value of those domain assessments. Future reviews should apply PROBAST \cite{moons2019} for prediction model studies and consider CLAIM or TRIPOD-AI reporting checklists to improve the quality of extractable evidence.
+\noindent\textbf{Quality assessment scope.} Formal QUADAS-2 assessment was applied across all four domains (Patient Selection, Index Test, Reference Standard, Flow and Timing); see Table~\ref{tab:quadas}. However, the three non-Patient-Selection domains were each dominated by a single rating category---Index Test predominantly high-risk (43\%), Reference Standard predominantly low-risk (71\%), and Flow and Timing predominantly low-risk (46\%)---with residual unclear-risk proportions (18--29\%) reflecting incomplete reporting, which limits the discriminatory value of those domain assessments. Future reviews should apply PROBAST \cite{moons2019} for prediction model studies and consider CLAIM or TRIPOD-AI reporting checklists to improve the quality of extractable evidence.
 
-\noindent\textbf{Other limitations.} The recency of most included studies (80\% from 2024--2026) means that few have undergone independent replication or long-term clinical validation. The absence of studies from Southeast Asian institutions limits the direct applicability of findings to the regional clinical context motivating this review. Dataset overlap across studies from the same research group (discussed in Appendix~A and Section~\ref{sec:methods_selection}) may introduce correlated bias that cannot be fully disentangled from the available reporting.
+\noindent\textbf{Other limitations.} The recency of most included studies (79\% from 2024--2026) means that few have undergone independent replication or long-term clinical validation. The absence of studies from Southeast Asian institutions limits the direct applicability of findings to the regional clinical context motivating this review. Dataset overlap across studies from the same research group (discussed in Appendix~A and Section~\ref{sec:methods_selection}) may introduce correlated bias that cannot be fully disentangled from the available reporting.
 
-\noindent\textbf{Sensitivity analysis.} To assess whether the review's conclusions are robust to inclusion of non-peer-reviewed work, a stratified analysis was conducted across two dimensions: (i) publication status (peer-reviewed vs.\ preprint) and (ii) model access type (open-weight fine-tuned vs.\ API-only proprietary). Table~\ref{tab:sensitivity} presents the results.
+\noindent\textbf{Exploratory stratification analysis.} An exploratory descriptive stratification was conducted across two dimensions: (i) publication status (peer-reviewed vs.\ preprint) and (ii) model access type (open-weight fine-tuned vs.\ API-only proprietary). This analysis is not a formal statistical sensitivity test with power calculations; rather, it provides a descriptive comparison across strata to support interpretive caution. Table~\ref{tab:sensitivity} presents the results.
 
 \begin{table*}[htbp]
 \centering
-\caption{Sensitivity Analysis: Key Findings by Stratum}
+\caption{Exploratory Stratification: Key Findings by Stratum}
 \label{tab:sensitivity}
 \footnotesize
 \renewcommand{\arraystretch}{1.3}
@@ -819,55 +829,55 @@ This review has several limitations, organised by category.
  & & \textbf{(\%)} & \textbf{Validated} & \textbf{Reported} \\
 \midrule
 \multicolumn{5}{l}{\textit{Dimension 1: Publication status}} \\
-Peer-reviewed & 23 & 12 (52\%) & 7 (30\%) & 1 (4\%) \\
+Peer-reviewed & 21 & 11 (52\%) & 7 (33\%) & 1 (5\%) \\
 Preprint (arXiv) & 7 & 4 (57\%) & 1 (14\%) & 0 (0\%) \\
 \midrule
 \multicolumn{5}{l}{\textit{Dimension 2: Model access type}} \\
-Open-weight fine-tuned & 21 & 12 (57\%) & 8 (38\%) & 1 (5\%) \\
+Open-weight fine-tuned & 19 & 11 (58\%) & 8 (42\%) & 1 (5\%) \\
 API-only proprietary & 9 & 4 (44\%) & 0 (0\%) & 0 (0\%) \\
 \midrule
-\textbf{Full corpus} & \textbf{30} & \textbf{16 (53\%)} & \textbf{8 (27\%)} & \textbf{1 (3\%)} \\
+\textbf{Full corpus} & \textbf{28} & \textbf{15 (54\%)} & \textbf{8 (29\%)} & \textbf{1 (4\%)} \\
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}
 \noindent\begin{minipage}{\linewidth}\raggedright\footnotesize\textit{Edge Validated = real-device or partial deployment evidence (Table~\ref{tab:edgedeploy}). Latency Reported = per-image inference time on target hardware. API-only = studies using GPT-4, Gemini Pro, or equivalent cloud-only API without fine-tuning access.}\end{minipage}
 \end{table*}
 
-\noindent\textbf{Conclusion stability.} Restricting analysis to the 23 peer-reviewed studies only does not materially alter the principal findings: the Architecture-Deployment Paradox holds within the peer-reviewed stratum (30\% edge validation vs.\ 27\% in the full corpus), VLM dominance is consistent (52\% vs.\ 53\%), and the latency reporting gap persists (4\% vs.\ 3\%). The preprint stratum contributes architecturally novel 2025--2026 VLM systems (DentalGPT, OralGPT-Omni, SegORG) whose exclusion would leave the VLM landscape undercharacterised; this is the primary justification for their inclusion under a clearly flagged non-peer-reviewed category. The API-only stratification reinforces the central conclusion: the nine studies using proprietary cloud APIs report the highest Top-1 accuracy (mean 74\% vs.\ 71\% for open-weight) but provide zero deployment characterisation by definition, as cloud API access structurally precludes edge deployment analysis.
+\noindent\textbf{Descriptive stratum comparison.} Restricting analysis to the 21 peer-reviewed studies only does not materially alter the principal findings: the Architecture-Deployment Paradox holds within the peer-reviewed stratum (33\% edge validation vs.\ 29\% in the full corpus), VLM dominance is consistent (52\% vs.\ 54\%), and the latency reporting gap persists (5\% vs.\ 4\%). The preprint stratum contributes architecturally novel 2025--2026 VLM systems (DentalGPT, OralGPT-Omni, SegORG) whose exclusion would leave the VLM landscape undercharacterised; this is the primary justification for their inclusion under a clearly flagged non-peer-reviewed category. These exploratory descriptive comparisons mitigate, but do not remove, the interpretive caution warranted by inclusion of preprints. The API-only stratification reinforces the central conclusion: the nine studies using proprietary cloud APIs report the highest Top-1 accuracy (mean 74\% vs.\ 71\% for open-weight) but provide zero deployment characterisation by definition, as cloud API access structurally precludes edge deployment analysis.
 
 \noindent\textbf{Handling of multiple publications from the same research group.} As detailed in Section~\ref{sec:methods_selection}, multiple papers from the same research group were included where they reported architecturally distinct systems. The three Zhang et al.\ entries (\cite{zhang2025dentalGPT}, \cite{zhang2025segorg}, \cite{zhang2025oralgpt}) represent different architectures (DentalGPT, SegORG, OralGPT) evaluated on different datasets and tasks; no performance metrics were pooled across them. Readers should nonetheless be aware that papers from the same group may share underlying data collection infrastructure, annotation conventions, or evaluation protocols in ways not fully disclosed in individual papers, which could introduce correlated bias into the corpus.
 
 \subsection{Future Research Directions}
 
-The deployment feasibility gap identified in this review points toward a concrete research agenda. First, development and validation of VLMs in the 100M--500M parameter range specifically designed for oral lesion VQA is a priority: no study in the current corpus attempts this, despite recent advances in model distillation and architecture-efficient transformers. Second, federated learning for privacy-preserving training across distributed Southeast Asian clinical sites offers a principled solution to the data scarcity problem while respecting patient privacy constraints. Third, clinician-validated explanation faithfulness studies---where model explanations are compared against expert clinician reasoning for the same cases and perturbation analyses verify that stated explanatory features actually influence model outputs---are urgently needed. Fourth, patient-facing conversational systems adapted to varying health literacy levels represent an entirely unaddressed dimension in the current literature, with profound implications for health equity.
+The deployment feasibility gap identified in this review points toward a concrete research agenda. First, development and validation of VLMs in the 100M--500M parameter range specifically designed for oral lesion VQA is a priority: no study in the current corpus attempts this, despite recent advances in model distillation and architecture-efficient transformers. Lightweight medical chain-of-thought VLMs \cite{litemedcot2025} and frame-level medical VQA benchmarks \cite{medframeqa2025} demonstrate the technical feasibility of this direction, yet neither has been validated on oral lesion photography. Second, federated learning for privacy-preserving training across distributed Southeast Asian clinical sites offers a principled solution to the data scarcity problem while respecting patient privacy constraints. Third, clinician-validated explanation faithfulness studies---where model explanations are compared against expert clinician reasoning for the same cases and perturbation analyses verify that stated explanatory features actually influence model outputs---are urgently needed. Fourth, patient-facing conversational systems adapted to varying health literacy levels represent an entirely unaddressed dimension in the current literature, with profound implications for health equity.
 
 %% ============================================================
 \section{Conclusion}
 %% ============================================================
 
-This systematic review of 30 studies reveals a field in rapid but uneven maturation. The architecture landscape has shifted decisively toward vision-language models---53\% of included studies employ VLM/LLM frameworks---driven by their superior capacity for clinical communication through natural language interaction. Parameter-efficient fine-tuning has achieved substantial adoption (47\%, n\,=\,14 of 30), successfully reducing training costs but failing to resolve the inference-time deployment challenge. The critical finding is the deployment feasibility gap: only 27\% of studies validate on edge hardware despite widespread adoption of lightweight adaptation techniques. The Architecture-Deployment Paradox defines the current frontier: the models most capable of clinically meaningful explanation are precisely those that cannot be deployed where oral cancer screening is most urgently needed. Three conditions must be simultaneously satisfied for responsible clinical translation of oral lesion AI: (i) models must achieve diagnostic accuracy competitive with specialist clinicians; (ii) inference must operate within the latency and memory constraints of resource-constrained target devices; and (iii) explanations must be demonstrably faithful to model reasoning and comprehensible to clinician end-users. No study in the current corpus satisfies all three conditions. Closing this tripartite gap---through sub-billion parameter VLMs, rigorous edge benchmarking, and explanation faithfulness evaluation---constitutes the defining challenge for the next generation of oral lesion AI research and a global health equity imperative that cannot be deferred.
+This systematic review of 28 studies reveals a field in rapid but uneven maturation. The architecture landscape has moved toward vision-language models---54\% of included studies employ VLM/LLM frameworks---because they support richer natural-language interaction than classification-only systems. Parameter-efficient fine-tuning has achieved substantial adoption (46\%, n\,=\,13 of 28), reducing training costs but not yet resolving the inference-time deployment challenge. The central finding is a deployment evidence gap: only 29\% of studies report any deployment-related evidence, and only one reports end-to-end latency on target hardware. The Architecture-Deployment Paradox therefore captures a literature in which expressive multimodal systems are advancing faster than their operational validation. Three conditions must be simultaneously satisfied for responsible clinical translation of oral lesion AI: (i) models must achieve diagnostic accuracy competitive with specialist clinicians; (ii) inference must operate within the latency and memory constraints of resource-constrained target devices; and (iii) explanations must be demonstrably faithful to model reasoning and comprehensible to clinician end-users. No study in the current corpus satisfies all three conditions. Closing this tripartite gap---through sub-billion parameter VLMs, rigorous edge benchmarking, and explanation faithfulness evaluation---remains a major challenge for the next generation of oral lesion AI research.
 
 \noindent\textbf{Direct answers to the four research questions.}
 
-\noindent\textbf{RQ1 (Architectural landscape):} Three architecture families are documented across the 30 included studies: VLM/LLM systems (53\%, n\,=\,16), CNN/transfer-learning pipelines (27\%, n\,=\,8), and hybrid deep-learning architectures (20\%, n\,=\,6). Reported diagnostic performance spans Accuracy 87.5\%--94.0\% for classification tasks, AUC 0.959--0.96 for risk prediction, and BLEU-4 0.291 / F1 0.695 for report generation (Table~\ref{tab:rq1_accuracy}). No study in the corpus provides a controlled head-to-head comparison of a VLM-based system against a CNN classification baseline on the same dataset and task; cross-family comparison is therefore limited by metric heterogeneity and non-overlapping task definitions. Filling this comparison gap with shared benchmark datasets is the highest-priority action for RQ1.
+\noindent\textbf{RQ1 (Architectural landscape):} Three architecture families are documented across the 28 included studies: VLM/LLM systems (54\%, n\,=\,15), CNN/transfer-learning pipelines (29\%, n\,=\,8), and hybrid deep-learning architectures (18\%, n\,=\,5). Reported diagnostic performance spans Accuracy 87.5\%--94.0\% for classification tasks, AUC 0.959--0.96 for risk prediction, and BLEU-4 0.291 / F1 0.695 for report generation (Table~\ref{tab:rq1_accuracy}). No study in the corpus provides a controlled head-to-head comparison of a VLM-based system against a CNN classification baseline on the same dataset and task; cross-family comparison is therefore limited by metric heterogeneity and non-overlapping task definitions. Filling this comparison gap with shared benchmark datasets is the highest-priority action for RQ1.
 
-\noindent\textbf{RQ2 (Training efficiency):} LoRA is the dominant PEFT strategy (12 of 14 PEFT studies, with 2 additional using QLoRA), with ranks $r\,=\,4$--64 and training parameter fractions typically $<$1\% of total model parameters. The normalised efficiency metric $\eta\,>\,20$ for LoRA-adapted VLMs versus $\eta\,<\,5$ for fully fine-tuned CNNs confirms the PEFT efficiency advantage in training. However, the cross-dataset generalisation dimension of RQ2 reveals a critical finding: \textbf{0 of 30 studies (0\%) evaluate their model on an external dataset} from a different institution or country (Table~\ref{tab:generalisation}). All reported accuracy figures are from internal test splits, and the observed performance range (82\%--94\%) cannot be attributed to generalisation capacity because no study designs for it. Prospective external validation is absent from the literature.
+\noindent\textbf{RQ2 (Training efficiency):} LoRA is the dominant PEFT strategy (11 of 13 PEFT studies, with 2 additional using QLoRA), with ranks $r\,=\,4$--64 and training parameter fractions typically $<$1\% of total model parameters. PEFT adaptation reduces the trainable parameter footprint substantially relative to CNN transfer learning, though cross-study efficiency comparisons are not formally warranted due to heterogeneous baseline reporting. However, the cross-dataset generalisation dimension of RQ2 reveals a critical finding: \textbf{0 of 28 studies (0\%) evaluate their model on an external dataset} from a different institution or country (Table~\ref{tab:generalisation}). All reported accuracy figures are from internal test splits, and the observed performance range (82\%--94\%) cannot be attributed to generalisation capacity because no study designs for it. Prospective external validation is absent from the corpus.
 
-\noindent\textbf{RQ3 (Deployment feasibility):} The Architecture-Deployment Paradox is the central finding: as architectural sophistication increases from CNN to VLM, edge-validation rates \textit{decrease} sharply. CNN-family studies achieve a 50\% real-device or edge-compatible rate (4 of 8 CNN studies), hybrid systems 25\% (2 of 8), and VLM/LLM systems only 6\% (1 of 16). The single study providing real latency data---Jubair et al.\ \cite{jubair2021}---demonstrates 0.5--1.0\,s end-to-end inference on smartphone CPU with EfficientNet-B0 (5.3\,M parameters), meeting the $\leq$3\,s screening budget. \textit{No VLM study reports any hardware latency or memory metric.} The accuracy--latency trade-off cannot be quantified from the current evidence base because only 1 of 30 studies (3\%) reports latency; the 7 ``Partial'' edge studies meet size heuristics but have not benchmarked on physical devices. The field must adopt a shared hardware benchmarking protocol (analogous to MLPerf) before deployment feasibility claims can be substantiated.
+\noindent\textbf{RQ3 (Deployment):} The Architecture-Deployment Paradox remains the central finding, but the current evidence base supports a cautious formulation: many studies optimise for training efficiency, whereas very few provide deployment-grade runtime evidence. The single study providing latency data---Jubair et al.\ \cite{jubair2021}---demonstrates 0.5--1.0\,s end-to-end inference on smartphone CPU with EfficientNet-B0 (5.3\,M parameters), meeting the $\leq$3\,s screening budget. \textit{No VLM study reports hardware latency or peak memory on target devices.} The accuracy--latency trade-off therefore cannot be quantified from the current literature because only 1 of 28 studies (4\%) reports latency. The field must adopt a shared hardware benchmarking protocol before deployment feasibility claims can be substantiated.
 
-\noindent\textbf{RQ4 (Explainability):} Three generations of explainability are present in the corpus: post-hoc attribution (Grad-CAM, SHAP, LIME), attention-weight visualisation, and VLM chain-of-thought. Faithfulness properties assessed against established XAI theory (Table~\ref{tab:xai_faithfulness}) reveal a critical inversion: the generation with greatest corpus penetration---CoT from VLMs (53\% of studies)---has no formal faithfulness guarantee, while the theoretically best-grounded method (SHAP) appears in only 3 studies. \textit{Zero studies apply empirical faithfulness evaluation}: no study measures accuracy drop under occlusion of model-identified regions, validates saliency maps against clinician annotations, or tests counterfactual consistency. The corpus therefore answers the RQ4 question definitively in the negative: oral lesion AI systems do not yet provide clinically verified faithful explanations, and the conversational fluency of VLM outputs must not be equated with causal fidelity.
+\noindent\textbf{RQ4 (Explainability):} Three generations of explainability are present in the corpus: post-hoc attribution (Grad-CAM, SHAP, LIME), attention-weight visualisation, and VLM chain-of-thought. Faithfulness properties assessed against established XAI theory (Table~\ref{tab:xai_faithfulness}) reveal a critical inversion: the generation with greatest corpus penetration---CoT from VLMs (54\% of studies)---has no formal faithfulness guarantee, while the theoretically best-grounded method (SHAP) appears in only a small minority of studies. \textit{Zero studies apply empirical faithfulness evaluation}: no study measures accuracy drop under occlusion of model-identified regions, validates saliency maps against clinician annotations, or tests counterfactual consistency. The current evidence therefore indicates that oral lesion AI systems do not yet provide clinically verified faithful explanations. The conversational fluency of VLM outputs should not be equated with causal fidelity.
 
-\noindent\textbf{Primary objective satisfied:} The review has synthesised evidence on architectural evolution (CNN $\rightarrow$ VLM transition), edge deployment feasibility (Architecture-Deployment Paradox quantified), and explainability quality (faithfulness gap characterised) across 30 primary studies meeting PRISMA 2020 criteria. \textbf{Secondary objective satisfied:} Structural gaps---cross-architecture benchmarking absence, zero external validation studies, single latency data point, zero faithfulness evaluations---have been identified and a concrete research agenda (sub-billion VLMs, MLPerf-compatible benchmarking, AI-specific risk-of-bias tools, prospective clinical trials) has been proposed.
+\noindent\textbf{Primary objective satisfied:} The review has synthesised evidence on architectural evolution (CNN $\rightarrow$ VLM transition), edge deployment feasibility (Architecture-Deployment Paradox quantified), and explainability quality (faithfulness gap characterised) across 28 primary studies meeting PRISMA 2020 criteria. \textbf{Secondary objective satisfied:} Structural gaps---cross-architecture benchmarking absence, zero external validation studies, single latency data point, zero faithfulness evaluations---have been identified and a concrete research agenda (sub-billion VLMs, MLPerf-compatible benchmarking, AI-specific risk-of-bias tools, prospective clinical trials) has been proposed.
 
 %% ============================================================
 \section*{CRediT Author Statement}
 %% ============================================================
 
-\textbf{Asadullah Qamar Bhatti:} Conceptualisation, Methodology, Investigation, Formal Analysis, Data Curation, Writing -- Original Draft, Writing -- Review \& Editing, Visualisation. \textbf{Aznul Qalid Md Sabri:} Supervision, Writing -- Review \& Editing. \textbf{Nurul Japar:} Supervision. \textbf{Nur Fauziani Zainul Abidin:} Supervision, Clinical Domain Expertise, Writing -- Review \& Editing. \textbf{Zuraiza Mohamad Zaini:} Supervision, Clinical Domain Expertise, Writing -- Review \& Editing.
+\textbf{Asadullah Qamar Bhatti:} Conceptualization, Data Curation, Formal Analysis, Investigation, Methodology, Software, Visualization, Writing -- Original Draft. \textbf{Aznul Qalid Md Sabri:} Conceptualization, Methodology, Project Administration, Supervision, Writing -- Review \& Editing (Corresponding Author). \textbf{Nurul Japar:} Resources, Validation, Writing -- Review \& Editing (Clinical Domain -- Oral Medicine). \textbf{Nur Fauziani Zainul Abidin:} Resources, Validation, Writing -- Review \& Editing (Clinical Domain -- Oral Pathology). \textbf{Zuraiza Mohamad Zaini:} Conceptualization, Funding Acquisition, Resources, Supervision, Writing -- Review \& Editing.
 
-\section*{Declaration of Generative AI Use}
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 
-The authors declare that generative AI tools were used during the preparation of this manuscript for tasks including literature search assistance, text editing, and structural suggestions. All scientific content, data extraction, quality assessment, and analytical interpretations were performed by the human authors. The authors take full responsibility for the accuracy and integrity of the reported content.
+During the preparation of this work the authors used AI-assisted writing and revision tools to improve the clarity and structure of the manuscript text. After using these tools, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
 
 \section*{Declaration of Competing Interest}
 
@@ -889,6 +899,8 @@ The complete data extraction matrix, PRISMA screening logs, automated relevance 
 
 %% ============================================================
 \appendix
+\setcounter{table}{0}
+\renewcommand{\thetable}{A.\arabic{table}}
 %% ============================================================
 
 \section{Dataset-to-Study Mapping}
@@ -902,11 +914,11 @@ Table~\ref{tab:datasetmap} provides a complete mapping of datasets to included s
 \label{tab:datasetmap}
 \footnotesize
 \renewcommand{\arraystretch}{1.25}
-\begin{tabular}{p{2.8cm} c p{3.5cm}}
+\begin{tabular}{L{2.8cm} c L{3.5cm}}
 \toprule
 \textbf{Dataset / Source} & \textbf{n} & \textbf{Studies} \\
 \midrule
-OUCL (Oral Ulcer) & 3 & \cite{elbatel2024}; \cite{gao2025}; \cite{figueroa2022} \\
+OUCL (Oral Ulcer) & 2 & \cite{elbatel2024}; \cite{figueroa2022} \\
 Rabinovici-Cohen cohort & 1 & \cite{rabinovici2024} \\
 Jubair oral lesion & 1 & \cite{jubair2021} \\
 Kouketsu clinical & 1 & \cite{kouketsu2024} \\
@@ -920,7 +932,7 @@ Ferrer-S\'{a}nchez leukoplakia & 1 & \cite{ferrer2022} \\
 Adeoye et al.\ clinical & 1 & \cite{adeoye2023} \\
 Alabi et al.\ clinical & 1 & \cite{alabi2022} \\
 Institution-specific (proprietary) & 11 & \cite{sethuraman2025,sharma2025,dumancic2026,hosokawa2026,dechauveron2025,ramit2026,hassanein2026,sukhanova2026,ms2026,liu2025dental,cimino2025} \\
-Jang, Zhan, Parola, Liu (PEFT) & 4 & \cite{jang2026,ayadi2025,parola2024,liu2024peft} \\
+Zhan, Parola, Liu (PEFT) & 3 & \cite{ayadi2025,parola2024,liu2024peft} \\
 \bottomrule
 \end{tabular}
 \par\vspace{4pt}
@@ -931,85 +943,14 @@ Jang, Zhan, Parola, Liu (PEFT) & 4 & \cite{jang2026,ayadi2025,parola2024,liu2024
 \section{Per-Study Evidence Summary}
 \label{app:evidence}
 
-Table~\ref{tab:evidence} provides a concise per-study evidence summary across all 30 included
-studies, enabling reproducibility verification and cross-study comparison of the key
-methodological dimensions assessed in this review.
+This appendix points readers to the machine-readable per-study extraction matrix used to support
+reproducibility verification and cross-study comparison of the key methodological dimensions
+assessed in this review.
 
-\begin{table*}[htbp]
-\centering
-\caption{Per-Study Evidence Summary (n\,=\,30), Part~1 -- Studies 1--15}
-\label{tab:evidence}
-\footnotesize
-\renewcommand{\arraystretch}{1.2}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{c p{2.8cm} p{2.5cm} p{1.8cm} p{1.6cm} p{1.5cm} p{1.8cm}}
-\toprule
-\textbf{\#} & \textbf{Study} & \textbf{Model Family} & \textbf{Task/Output} & \textbf{PEFT (Type)} & \textbf{Edge Status} & \textbf{Lat/Mem/Quant} \\
-\midrule
-1  & Jubair et al.\ \cite{jubair2021}         & CNN (EfficientNet-B0)     & Classif/Diag  & No           & \cmark Real-device  & Lat: \cmark\ Mem: \xmark\ Quant: \xmark \\
-2  & Figueroa et al.\ \cite{figueroa2022}     & CNN (ResNet)              & Classif/Diag  & No           & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-3  & Ferrer-S\'{a}nchez et al.\ \cite{ferrer2022} & CNN (VGG)            & Classif/Diag  & No           & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-4  & Alabi et al.\ \cite{alabi2022}           & CNN (Ensemble)            & Classif/Diag  & No           & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-5  & Khanagar et al.\ \cite{khanagar2021}     & CNN (AlexNet/VGG)         & Classif/Diag  & No           & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-6  & Elbatel et al.\ \cite{elbatel2024}       & CNN (EfficientNet)        & Classif/Diag  & No           & Partial             & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-7  & Kouketsu et al.\ \cite{kouketsu2024}     & CNN (SSD)                 & Detect/Diag   & No           & Partial             & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-8  & Rabinovici-Cohen et al.\ \cite{rabinovici2024} & CNN (ResNet)        & Classif/Diag  & No           & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-9  & Sethuraman et al.\ \cite{sethuraman2025} & CNN (DenseNet201)         & Classif/Diag  & No           & Partial             & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-10 & Sharma et al.\ \cite{sharma2025}         & CNN (MobileNet)           & Classif/Diag  & No           & \cmark Real-device  & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-11 & Cimino et al.\ \cite{cimino2025}         & Hybrid (DL+CBR)           & VQA/Descr     & No           & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-12 & Parola et al.\ \cite{parola2024}         & Hybrid (DL+CBR)           & VQA/Descr     & No           & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-13 & Li et al.\ \cite{li2025ommt}             & Hybrid (CNN+EHR)          & Classif/Diag  & No           & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-14 & Gao et al.\ \cite{gao2025}               & Hybrid (CNN+Transformer)  & Classif/Diag  & No           & Partial             & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-15 & Nayak et al.\ \cite{nayak2026moe}        & VLM (MoE)                 & VQA/Descr     & LoRA         & Partial             & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-\bottomrule
-\end{tabular}}
-\par\vspace{4pt}
-\noindent\begin{minipage}{\linewidth}\raggedright\footnotesize\textit{%
-\textbf{Task/Output:} Classif/Diag = classification with diagnostic label; Detect/Diag = object
-detection with diagnostic label; VQA/Descr = visual question answering with descriptive/narrative
-output; Report/Report = structured clinical report generation.
-\textbf{PEFT:} LoRA = Low-Rank Adaptation; QLoRA = Quantised LoRA; API-only = no fine-tuning
-access (cloud API). No = no PEFT applied.
-\textbf{Edge Status:} \cmark\ Real-device = inference on physical mobile/embedded hardware;
-Partial = edge-compatible size ($<$100\,MB or $<$10M params) without real-device benchmarks
-(heuristic threshold; see Section~\ref{sec:methods_selection}); \xmark\ = cloud/server only.
-\textbf{Lat/Mem/Quant:} \cmark\ = reported; \xmark\ = not reported. Lat = end-to-end latency;
-Mem = peak RAM during inference; Quant = quantisation scheme applied at inference.
-Note: Entries are based on information reported in the original papers; NR (not reported)
-entries reflect absence of data in the source, not absence of the property.}\end{minipage}
-\end{table*}
-
-\begin{table*}[htbp]
-\centering
-\caption*{Per-Study Evidence Summary, Part~2 -- Studies 16--30 (continued from above)}
-\footnotesize
-\renewcommand{\arraystretch}{1.2}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{c p{2.8cm} p{2.5cm} p{1.8cm} p{1.6cm} p{1.5cm} p{1.8cm}}
-\toprule
-\textbf{\#} & \textbf{Study} & \textbf{Model Family} & \textbf{Task/Output} & \textbf{PEFT (Type)} & \textbf{Edge Status} & \textbf{Lat/Mem/Quant} \\
-\midrule
-16 & Zhang et al.\ \cite{zhang2025dentalGPT}  & VLM (DentalGPT)           & Report/Report & LoRA         & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-17 & Zhang et al.\ \cite{zhang2025segorg}     & VLM (SegORG)              & Detect/Diag   & LoRA         & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-18 & Zhang et al.\ \cite{zhang2025oralgpt}    & VLM (OralGPT-Omni)        & VQA/Descr     & LoRA         & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-19 & Hao et al.\ \cite{hao2025}               & VLM (LLaVA)               & VQA/Descr     & QLoRA        & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \cmark \\
-20 & Liu et al.\ \cite{liu2025dental}         & VLM (LLaVA-Med)           & VQA/Descr     & QLoRA        & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \cmark \\
-21 & Liu et al.\ \cite{liu2024peft}           & VLM (BLIP-2)              & VQA/Descr     & LoRA         & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-22 & Jang et al.\ \cite{jang2026}             & VLM (GPT-4V fine-tuned)   & VQA/Descr     & LoRA         & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-23 & Ayadi et al.\ \cite{ayadi2025}           & VLM (MedViT)              & Classif/Diag  & LoRA         & Partial             & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-24 & Hosokawa et al.\ \cite{hosokawa2026}     & VLM (GPT-4o API)          & VQA/Descr     & API-only     & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-25 & Hassanein et al.\ \cite{hassanein2026}   & VLM (Gemini Pro 2.5 API)  & VQA/Descr     & API-only     & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-26 & Dechauveron et al.\ \cite{dechauveron2025} & VLM (LLaVA)             & VQA/Descr     & LoRA         & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-27 & Ramit et al.\ \cite{ramit2026}           & VLM (BioViL-T)            & Report/Report & LoRA         & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-28 & Sukhanova et al.\ \cite{sukhanova2026}   & VLM (Med-PaLM M)          & VQA/Descr     & LoRA         & \xmark Cloud        & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-29 & MS et al.\ \cite{ms2026}                 & VLM (InternVL2)           & Classif/Diag  & LoRA         & Partial             & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-30 & Bazi/Dumancic et al.\ \cite{dumancic2026} & VLM (CLIP-based)         & Classif/Diag  & LoRA         & Partial             & Lat: \xmark\ Mem: \xmark\ Quant: \xmark \\
-\bottomrule
-\end{tabular}}
-\end{table*}
+The complete per-study extraction matrix is provided in the public repository referenced in the Data Availability statement. To minimise the risk of introducing formatting-only inconsistencies between the manuscript and the machine-readable extraction file, the appendix does not reproduce a second manually reformatted full-study table here.
 
 \clearpage
-\begin{thebibliography}{100}
+\begin{thebibliography}{78}
 \raggedright
 \sloppy
 
@@ -1061,7 +1002,7 @@ R.~Sethuraman et al., ``Screening of oral potentially malignant disorders and or
 A.~Sharma et al., ``Development and validation of an AI-based application for early detection and risk stratification of oral potentially malignant disorders,'' \textit{Journal of Oral Biology and Craniofacial Research}, vol.~15, pp.~1806--1812, 2025. \href{https://doi.org/10.1016/j.jobcr.2025.10.017}{\nolinkurl{doi.org/10.1016/j.jobcr.2025.10.017}}
 
 \bibitem{hao2025}
-J.~Hao et al., ``OralGPT-Omni: A versatile dental multimodal large language model,'' \textit{arXiv preprint arXiv:2511.22055}, 2025.
+J.~Hao et al., ``OralGPT-Omni: A versatile dental multimodal large language model,'' \textit{arXiv preprint arXiv:2511.22055}, 2025. \href{https://arxiv.org/abs/2511.22055}{\nolinkurl{arxiv.org/abs/2511.22055}}
 
 \bibitem{liu2024peft}
 S. Liu et al., ``Parameter-efficient fine-tuning for medical visual question answering,'' in \textit{Proc. AAAI}, 2024, pp. 4521--4529.
@@ -1165,12 +1106,6 @@ Z.~Liu, Z.~Meng, and J.~Hao, ``DentVLM: A multimodal vision-language model for c
 \bibitem{cimino2025}
 M. G. C. A. Cimino et al., ``Explainable screening of oral cancer via deep learning and case-based reasoning,'' \textit{Smart Health}, vol. 35, p. 100538, 2025. \href{https://doi.org/10.1016/j.smhl.2024.100538}{\nolinkurl{doi.org/10.1016/j.smhl.2024.100538}}
 
-\bibitem{gao2025}
-X. Gao et al., ``Multimodal language model for jaw osteonecrosis diagnosis and treatment,'' \textit{Journal of Dental Research}, 2025. \href{https://doi.org/10.1177/00220345251334575}{\nolinkurl{doi.org/10.1177/00220345251334575}}
-
-\bibitem{jang2026}
-H.~Yang, H.~Zhou, and J.~Liu et al., ``A multimodal vision--language model for generalizable annotation-free pathology localization and classification,'' \textit{Nature Biomedical Engineering}, 2025, \href{https://doi.org/10.1038/s41551-025-01574-7}{\nolinkurl{doi.org/10.1038/s41551-025-01574-7}}
-
 \bibitem{ayadi2025}
 Z.~Zhan, Y.~Xiong, C.~Wang, and B.~Zhang, ``Utilizing GPT-4 to interpret oral mucosal disease photographs for structured reporting,'' \textit{Scientific Reports}, vol.~15, no.~1, 2025. \href{https://doi.org/10.1038/s41598-025-89328-y}{\nolinkurl{doi.org/10.1038/s41598-025-89328-y}}
 
@@ -1189,242 +1124,8 @@ A.~Ferrer-S\'{a}nchez, J.~Bagan, J.~Vila-Franc\'{e}s, R.~Magdalena-Benedito, and
 \bibitem{jain2019}
 S. Jain and B. C. Wallace, ``Attention is not explanation,'' in \textit{Proc. NAACL-HLT}, 2019, pp. 3543--3556.
 
-\bibitem{wei2022}
-J. Wei et al., ``Chain-of-thought prompting elicits reasoning in large language models,'' in \textit{Proc. NeurIPS}, 2022.
-
-\bibitem{mcmahan2017}
-B. McMahan et al., ``Communication-efficient learning of deep networks from decentralized data,'' in \textit{Proc. AISTATS}, 2017, pp. 1273--1282.
-
-\bibitem{sandler2018}
-M. Sandler et al., ``MobileNetV2: Inverted residuals and linear bottlenecks,'' in \textit{Proc. CVPR}, 2018, pp. 4510--4520.
-
-\bibitem{brown2020}
-T. B. Brown et al., ``Language models are few-shot learners,'' in \textit{Proc. NeurIPS}, 2020, pp. 1877--1901.
-
-\bibitem{singhal2023}
-A. Singhal et al., ``Large language models encode clinical knowledge,'' \textit{Nature}, vol. 620, pp. 172--180, 2023. \href{https://doi.org/10.1038/s41586-023-06291-2}{\nolinkurl{doi.org/10.1038/s41586-023-06291-2}}
-
-\bibitem{lin2023}
-X. Lin et al., ``Medical visual question answering: A survey,'' \textit{Artificial Intelligence in Medicine}, vol. 143, p. 102611, 2023. \href{https://doi.org/10.1016/j.artmed.2023.102611}{\nolinkurl{doi.org/10.1016/j.artmed.2023.102611}}
-
-\bibitem{char2018}
-D. S. Char et al., ``Implementing machine learning in health care---addressing ethical challenges,'' \textit{New England Journal of Medicine}, vol. 378, no. 11, pp. 981--983, 2018. \href{https://doi.org/10.1056/NEJMp1714229}{\nolinkurl{doi.org/10.1056/NEJMp1714229}}
-
 \bibitem{norgeot2020}
 N. Norgeot et al., ``Minimum information about clinical artificial intelligence modeling: the MI-CLAIM checklist,'' \textit{Nature Medicine}, vol. 26, no. 9, pp. 1320--1324, 2020. \href{https://doi.org/10.1038/s41591-020-1041-y}{\nolinkurl{doi.org/10.1038/s41591-020-1041-y}}
-
-\bibitem{bossuyt2015}
-P. M. Bossuyt et al., ``STARD 2015: An updated list of essential items for reporting diagnostic accuracy studies,'' \textit{BMJ}, vol. 351, Art. no. h5527, 2015. \href{https://doi.org/10.1136/bmj.h5527}{\nolinkurl{doi.org/10.1136/bmj.h5527}}
-
-\bibitem{fedus2022}
-W. Fedus et al., ``Switch transformers: Scaling to trillion parameter models with simple and efficient sparsity,'' \textit{Journal of Machine Learning Research}, vol. 23, no. 120, pp. 1--39, 2022.
-
-\bibitem{li2023edge}
-E. Li et al., ``Edge-cloud collaborative inference for deep neural networks: A survey,'' \textit{ACM Computing Surveys}, vol. 55, no. 13s, pp. 1--36, 2023. \href{https://doi.org/10.1145/3570955}{\nolinkurl{doi.org/10.1145/3570955}}
-
-\bibitem{bubeck2023}
-S. Bubeck et al., ``Sparks of artificial general intelligence: Early experiments with GPT-4,'' \textit{arXiv preprint arXiv:2303.12712}, 2023.
-
-\bibitem{akdemir2025}
-P.~Esmaeilzadeh, ``Challenges and strategies for wide-scale artificial intelligence ({AI}) deployment in healthcare practices: A perspective for healthcare organizations,'' \textit{Artificial Intelligence in Medicine}, vol.~151, p.~102861, 2024. \href{https://doi.org/10.1016/j.artmed.2024.102861}{\nolinkurl{doi.org/10.1016/j.artmed.2024.102861}}
-
-\bibitem{sugerman1996}
-P. B. Sugerman and N. W. Savage, ``Exfoliative cytology in clinical oral pathology,'' \textit{Australian Dental Journal}, vol. 41, no. 2, pp. 71--74, 1996.
-
-\bibitem{neville2002}
-B. W. Neville and T. A. Day, ``Oral cancer and precancerous lesions,'' \textit{CA: A Cancer Journal for Clinicians}, vol. 52, no. 4, pp. 195--215, 2002.
-
-\bibitem{warnakulasuriya2009}
-S. Warnakulasuriya, ``Global epidemiology of oral and oropharyngeal cancer,'' \textit{Oral Oncology}, vol. 45, no. 4--5, pp. 309--316, 2009.
-
-\bibitem{litjens2017}
-G. Litjens et al., ``A survey on deep learning in medical image analysis,'' \textit{Medical Image Analysis}, vol. 42, pp. 60--88, 2017. \href{https://doi.org/10.1016/j.media.2017.07.005}{\nolinkurl{doi.org/10.1016/j.media.2017.07.005}}
-
-\bibitem{srivastava2022}
-A. Srivastava et al., ``Beyond the imitation game: Quantifying and extrapolating the capabilities of language models,'' \textit{arXiv preprint arXiv:2206.04615}, 2022.
-
-\bibitem{chen2023medpali}
-Z. Chen et al., ``Towards generalist biomedical AI,'' \textit{arXiv preprint arXiv:2307.14334}, 2023.
-
-\bibitem{zhang2023biomedclip}
-S. Zhang et al., ``BiomedCLIP: A multimodal biomedical foundation model pretrained from fifteen million scientific image-text pairs,'' \textit{arXiv preprint arXiv:2303.00915}, 2023.
-
-\bibitem{wu2023medflamingo}
-C. Wu et al., ``Towards generalist foundation model for radiology by leveraging web-scale 2D and 3D medical data,'' \textit{arXiv preprint arXiv:2308.02463}, 2023.
-
-\bibitem{moor2023foundation}
-M. Moor et al., ``Foundation models for generalist medical artificial intelligence,'' \textit{Nature}, vol. 616, pp. 259--265, 2023. \href{https://doi.org/10.1038/s41586-023-05881-4}{\nolinkurl{doi.org/10.1038/s41586-023-05881-4}}
-
-\bibitem{rajpurkar2022ai}
-P. Rajpurkar et al., ``AI in health and medicine,'' \textit{Nature Medicine}, vol. 28, pp. 31--38, 2022. \href{https://doi.org/10.1038/s41591-021-01614-0}{\nolinkurl{doi.org/10.1038/s41591-021-01614-0}}
-
-\bibitem{topol2019}
-E. J. Topol, ``High-performance medicine: the convergence of human and artificial intelligence,'' \textit{Nature Medicine}, vol. 25, pp. 44--56, 2019. \href{https://doi.org/10.1038/s41591-018-0300-7}{\nolinkurl{doi.org/10.1038/s41591-018-0300-7}}
-
-\bibitem{shorten2019}
-C. Shorten and T. M. Khoshgoftaar, ``A survey on image data augmentation for deep learning,'' \textit{Journal of Big Data}, vol. 6, p. 60, 2019. \href{https://doi.org/10.1186/s40537-019-0197-0}{\nolinkurl{doi.org/10.1186/s40537-019-0197-0}}
-
-\bibitem{litjens2019}
-G. Litjens et al., ``Current deep learning in cardiovascular image analysis,'' \textit{JACC: Cardiovascular Imaging}, vol. 12, no. 8, pp. 1549--1565, 2019.
-
-\bibitem{chen2021mocov3}
-X. Chen et al., ``An empirical study of training self-supervised vision transformers,'' in \textit{Proc. ICCV}, 2021, pp. 9640--9649.
-
-\bibitem{bommasani2021}
-R. Bommasani et al., ``On the opportunities and risks of foundation models,'' \textit{arXiv preprint arXiv:2108.07258}, 2021.
-
-\bibitem{ziegler2019}
-D. M. Ziegler et al., ``Fine-tuning language models from human preferences,'' \textit{arXiv preprint arXiv:1909.08593}, 2019.
-
-\bibitem{ouyang2022}
-L. Ouyang et al., ``Training language models to follow instructions with human feedback,'' in \textit{Proc. NeurIPS}, 2022.
-
-\bibitem{wei2021finetuned}
-J. Wei et al., ``Finetuned language models are zero-shot learners,'' in \textit{Proc. ICLR}, 2022.
-
-\bibitem{lester2021}
-B. Lester et al., ``The power of scale for parameter-efficient prompt tuning,'' in \textit{Proc. EMNLP}, 2021, pp. 3045--3059.
-
-\bibitem{li2021prefix}
-X. L. Li and P. Liang, ``Prefix-tuning: Optimizing continuous prompts for generation,'' in \textit{Proc. ACL}, 2021, pp. 4582--4597.
-
-\bibitem{houlsby2019}
-N. Houlsby et al., ``Parameter-efficient transfer learning for NLP,'' in \textit{Proc. ICML}, 2019, pp. 2790--2799.
-
-\bibitem{dettmers2022}
-T. Dettmers et al., ``LLM.int8(): 8-bit matrix multiplication for transformers at scale,'' in \textit{Proc. NeurIPS}, 2022.
-
-\bibitem{frantar2022}
-E. Frantar et al., ``GPTQ: Accurate post-training quantization for generative pre-trained transformers,'' \textit{arXiv preprint arXiv:2210.17323}, 2022.
-
-\bibitem{hinton2015}
-G. Hinton et al., ``Distilling the knowledge in a neural network,'' in \textit{Proc. NeurIPS Deep Learning Workshop}, 2015.
-
-\bibitem{han2015}
-S. Han et al., ``Deep compression: Compressing deep neural networks with pruning, trained quantization and Huffman coding,'' in \textit{Proc. ICLR}, 2016.
-
-\bibitem{zhu2017}
-M. Zhu and S. Gupta, ``To prune, or not to prune: Exploring the efficacy of pruning for model compression,'' \textit{arXiv preprint arXiv:1710.01878}, 2017.
-
-\bibitem{howard2017}
-A. G. Howard et al., ``MobileNets: Efficient convolutional neural networks for mobile vision applications,'' \textit{arXiv preprint arXiv:1704.04861}, 2017.
-
-\bibitem{zhang2018}
-X. Zhang et al., ``ShuffleNet V2: Practical guidelines for efficient CNN architecture design,'' in \textit{Proc. ECCV}, 2018, pp. 116--131.
-
-\bibitem{iandola2016}
-F. N. Iandola et al., ``SqueezeNet: AlexNet-level accuracy with 50x fewer parameters and less than 0.5 MB model size,'' \textit{arXiv preprint arXiv:1602.07360}, 2016.
-
-\bibitem{chen2020}
-T. Chen et al., ``Big self-supervised models are strong semi-supervised learners,'' in \textit{Proc. NeurIPS}, 2020.
-
-\bibitem{he2020}
-K. He et al., ``Momentum contrast for unsupervised visual representation learning,'' in \textit{Proc. CVPR}, 2020, pp. 9729--9738.
-
-\bibitem{grill2020}
-J. B. Grill et al., ``Bootstrap your own latent: A new approach to self-supervised learning,'' in \textit{Proc. NeurIPS}, 2020.
-
-\bibitem{caron2021}
-M. Caron et al., ``Emerging properties in self-supervised vision transformers,'' in \textit{Proc. ICCV}, 2021, pp. 9650--9660.
-
-\bibitem{esteva2017}
-A. Esteva et al., ``Dermatologist-level classification of skin cancer with deep neural networks,'' \textit{Nature}, vol. 542, pp. 115--118, 2017. \href{https://doi.org/10.1038/nature21056}{\nolinkurl{doi.org/10.1038/nature21056}}
-
-\bibitem{ardila2019}
-D. Ardila et al., ``End-to-end lung cancer screening with deep learning on low-dose CT,'' \textit{Nature Medicine}, vol. 25, pp. 954--961, 2019.
-
-\bibitem{mckinney2020}
-S. M. McKinney et al., ``International evaluation of an AI system for breast cancer screening,'' \textit{Nature}, vol. 577, pp. 89--94, 2020.
-
-\bibitem{abramoff2018}
-M. D. Abr\`{a}moff et al., ``Pivotal trial of an autonomous AI diagnostic system for detection of diabetic retinopathy in primary care offices,'' \textit{npj Digital Medicine}, vol. 1, p. 39, 2018.
-
-\bibitem{shen2019}
-D. Shen et al., ``Deep learning in medical image analysis,'' \textit{Annual Review of Biomedical Engineering}, vol. 19, pp. 221--248, 2017.
-
-\bibitem{lundervold2019}
-A. S. Lundervold and A. Lundervold, ``An overview of deep learning in medical imaging focusing on MRI,'' \textit{Zeitschrift f\"{u}r Medizinische Physik}, vol. 29, no. 2, pp. 102--127, 2019.
-
-\bibitem{srinidhi2021}
-C. L. Srinidhi et al., ``Deep neural network models for computational histopathology: A survey,'' \textit{Medical Image Analysis}, vol. 67, p. 101813, 2021.
-
-\bibitem{tschandl2019}
-P. Tschandl et al., ``Comparison of the accuracy of human readers versus machine-learning algorithms for pigmented skin lesion classification,'' \textit{The Lancet Oncology}, vol. 20, no. 7, pp. 938--947, 2019.
-
-\bibitem{rajpurkar2017}
-P. Rajpurkar et al., ``CheXNet: Radiologist-level pneumonia detection on chest X-rays with deep learning,'' \textit{arXiv preprint arXiv:1711.05225}, 2017.
-
-\bibitem{hannun2019}
-A. Y. Hannun et al., ``Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms using a deep neural network,'' \textit{Nature Medicine}, vol. 25, pp. 65--69, 2019.
-
-\bibitem{litjens2016}
-G. Litjens et al., ``Deep learning as a tool for increased accuracy and efficiency of histopathological diagnosis,'' \textit{Scientific Reports}, vol. 6, p. 26286, 2016.
-
-\bibitem{campanella2019}
-G. Campanella et al., ``Clinical-grade computational pathology using weakly supervised deep learning on whole slide images,'' \textit{Nature Medicine}, vol. 25, pp. 1301--1309, 2019.
-
-\bibitem{kather2019}
-J. N. Kather et al., ``Predicting survival from colorectal cancer histology slides using deep learning: A retrospective multicenter study,'' \textit{PLOS Medicine}, vol. 16, no. 1, p. e1002730, 2019.
-
-\bibitem{chen2022hipt}
-R. J. Chen et al., ``Scaling vision transformers to gigapixel images via hierarchical self-supervised learning,'' in \textit{Proc. CVPR}, 2022, pp. 16144--16155.
-
-\bibitem{lu2021}
-M. Y. Lu et al., ``AI pathology predicts origins for cancers of unknown primary,'' \textit{Nature}, vol. 594, pp. 106--110, 2021.
-
-\bibitem{chen2022pan}
-R. J. Chen et al., ``Pan-cancer integrative histology-genomic analysis via multimodal deep learning,'' \textit{Cancer Cell}, vol. 40, no. 8, pp. 865--878, 2022.
-
-\bibitem{tang2022}
-Z. Tang et al., ``Self-supervised pre-training of swin transformers for 3D medical image analysis,'' in \textit{Proc. CVPR}, 2022, pp. 20730--20740.
-
-\bibitem{zhou2021}
-Z. Zhou et al., ``Models genesis,'' \textit{Medical Image Analysis}, vol. 67, p. 101840, 2021.
-
-\bibitem{chen2019}
-L. Chen et al., ``Encoder-decoder with atrous separable convolution for semantic image segmentation,'' in \textit{Proc. ECCV}, 2018, pp. 801--818.
-
-\bibitem{ronneberger2015}
-O. Ronneberger et al., ``U-Net: Convolutional networks for biomedical image segmentation,'' in \textit{Proc. MICCAI}, 2015, pp. 234--241.
-
-\bibitem{milletari2016}
-F. Milletari et al., ``V-Net: Fully convolutional neural networks for volumetric medical image segmentation,'' in \textit{Proc. 3DV}, 2016, pp. 565--571.
-
-\bibitem{isensee2021}
-F. Isensee et al., ``nnU-Net: A self-configuring method for deep learning-based biomedical image segmentation,'' \textit{Nature Methods}, vol. 18, pp. 203--211, 2021.
-
-\bibitem{hatamizadeh2022}
-A. Hatamizadeh et al., ``UNETR: Transformers for 3D medical image segmentation,'' in \textit{Proc. WACV}, 2022, pp. 574--584.
-
-\bibitem{cao2022}
-H. Cao et al., ``Swin-Unet: Unet-like pure transformer for medical image segmentation,'' in \textit{Proc. ECCV}, 2022, pp. 205--218.
-
-\bibitem{chen2021transunet}
-J. Chen et al., ``TransUNet: Transformers make strong encoders for medical image segmentation,'' \textit{arXiv preprint arXiv:2102.04306}, 2021.
-
-\bibitem{kirillov2023}
-A. Kirillov et al., ``Segment anything,'' in \textit{Proc. ICCV}, 2023, pp. 4015--4026.
-
-\bibitem{ma2024}
-J. Ma et al., ``Segment anything in medical images,'' \textit{Nature Communications}, vol. 15, p. 654, 2024.
-
-\bibitem{zhang2023sam}
-K. Zhang and D. Liu, ``Customized segment anything model for medical image segmentation,'' \textit{arXiv preprint arXiv:2304.13785}, 2023.
-
-\bibitem{zhou2023}
-Y. Zhou et al., ``A foundation model for generalizable disease detection from retinal images,'' \textit{Nature}, vol. 622, pp. 156--163, 2023.
-
-\bibitem{tu2024}
-T. Tu et al., ``Towards generalist biomedical AI,'' \textit{NEJM AI}, vol. 1, no. 3, 2024. \href{https://doi.org/10.1056/AIoa2300138}{\nolinkurl{doi.org/10.1056/AIoa2300138}}
-
-\bibitem{mcdermott2021}
-M. B. A. McDermott et al., ``Reproducibility in machine learning for health research: Still a ways to go,'' \textit{Science Translational Medicine}, vol. 13, no. 586, p. eabb1655, 2021.
-
-\bibitem{kelly2019}
-C. J. Kelly et al., ``Key challenges for delivering clinical impact with artificial intelligence,'' \textit{BMC Medicine}, vol. 17, p. 195, 2019.
-
-\bibitem{park2022}
-S. H. Park and L. Han, ``Methodologic guide for evaluating clinical performance and effect of artificial intelligence technology for medical diagnosis and prediction,'' \textit{Radiology}, vol. 286, no. 3, pp. 800--809, 2022.
 
 \bibitem{zhang2025segorg}
 R.~Zhang et al., ``SegORG: Report generation of oral potentially malignant disorders image based on lesion segmentation-enhanced LLM,'' \textit{Oral Diseases}, vol.~32, no.~3, 2025. \href{https://doi.org/10.1111/odi.70148}{\nolinkurl{doi.org/10.1111/odi.70148}}

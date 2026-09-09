@@ -131,12 +131,12 @@ submittedDate:[2021-01-01 TO 2026-05-15]
 | After deduplication | 353 |
 | Excluded at Phase 1 (automated scoring, threshold < 3/5) | 287 |
 | Advanced to Phase 2 full-text review | 66 |
-| Excluded at Phase 2 (full-text, structured justification) | 36 |
-| **Included** | **30** |
+| Excluded at Phase 2 (full-text, structured justification) | 38 |
+| **Included** | **28** |
 
 Phase 2 exclusion reasons:
 - E1 — no edge/efficiency metrics: 15 records
-- E2 — wrong imaging modality (CT, MRI, histopathological slides only): 12 records
+- E2 — wrong imaging modality (CT, MRI, histopathological slides only): 14 records
 - E3 — non-English without available translation: 9 records
 
 ---
